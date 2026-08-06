@@ -189,7 +189,7 @@ class ProjectController {
         def showAnnouncementsTab = (user?.isAdmin || user?.isCaseManager) && projectService.isMeriPlanSubmittedOrApproved(project)
         List<Map> scores = metadataService.getOutputTargetScores()
 
-        List blogIds = blog.collect{it?.imageId}
+        List blogIds = blog.findAll{it.type != 'Photo'}?.collect{it?.imageId }
         def imagesModel = publicImages.findAll { it?.documentId !in blogIds }.collect{
             [name: it.name, projectName: project.name, url: it.url, thumbnailUrl: it.thumbnailUrl]
         }
@@ -915,7 +915,7 @@ class ProjectController {
         Map model = reportService.activityReportModel(reportId, mode, formVersion)
         ReportLifecycleListener reportData = reportService.reportLifeCycleListener(model.activity.type)
 
-        model.metaModel = projectService.filterOutputModel(model.metaModel, project, model.activity)
+        model.metaModel = projectService.filterOutputModel(model.metaModel, project, model.activity, model.editable ?: false)
 
         model.outputModels.each { k, v ->
             if (v.scores) {

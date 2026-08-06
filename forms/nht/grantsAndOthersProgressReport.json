@@ -1025,13 +1025,13 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required"
                   },
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": [
                       {
                         "rule": "required"
@@ -1200,7 +1200,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -1216,7 +1216,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -2003,7 +2003,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -2019,7 +2019,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -2576,7 +2576,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -2592,7 +2592,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -3255,7 +3255,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -3271,7 +3271,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -4102,7 +4102,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -4118,7 +4118,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -4919,7 +4919,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -4935,7 +4935,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -5786,7 +5786,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -5802,7 +5802,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -6633,7 +6633,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -6649,7 +6649,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -7445,7 +7445,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -7461,7 +7461,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -8300,7 +8300,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -8316,7 +8316,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -9113,7 +9113,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -9129,7 +9129,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -9891,7 +9891,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -9907,7 +9907,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -10549,7 +10549,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -10558,7 +10558,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -10783,7 +10783,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -10799,7 +10799,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -11443,7 +11443,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -11452,7 +11452,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -11786,7 +11786,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -11802,7 +11802,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -12488,7 +12488,7 @@
               {
                 "dataType": "date",
                 "name": "activitiesStartDate",
-                "description": "Specific the dates these events were held on.",
+                "description": "Specify the dates these events were held on.",
                 "validate": "required"
               },
               {
@@ -12843,7 +12843,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -12859,7 +12859,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -13603,7 +13603,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -13612,7 +13612,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -13946,7 +13946,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -13962,7 +13962,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -14660,13 +14660,13 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required"
                   },
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": [
                       {
                         "rule": "required"
@@ -14858,7 +14858,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -14874,7 +14874,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -15399,7 +15399,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -15408,7 +15408,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -15780,7 +15780,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -15796,7 +15796,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -16740,7 +16740,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -16756,7 +16756,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -17571,7 +17571,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -17587,7 +17587,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -18339,7 +18339,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -18355,7 +18355,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -18467,8 +18467,8 @@
                     ]
                   }
                 ]
-              },
-              {
+                  },
+                  {
                 "type": "row",
                 "items": [
                   {
@@ -18486,15 +18486,15 @@
                         ]
                       }
                     ]
-                  },
-                  {
+              },
+              {
                     "type": "col",
                     "css": "span3 col-border-right",
                     "items": [
                       {
-                        "type": "row",
-                        "items": [
-                          {
+                "type": "row",
+                "items": [
+                  {
                             "source": "numberImagesCollected",
                             "preLabel": "Number of images or imagery collected this reporting period",
                             "type": "number",
@@ -19160,7 +19160,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -19176,7 +19176,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -19976,7 +19976,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -19992,7 +19992,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -20766,7 +20766,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -20782,7 +20782,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -21487,7 +21487,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -21503,7 +21503,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -21967,7 +21967,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -21976,7 +21976,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -22310,7 +22310,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -22326,7 +22326,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -23058,13 +23058,13 @@
               {
                 "dataType": "date",
                 "name": "activitiesStartDate",
-                "description": "Specific the dates these events were held on.",
+                "description": "Specify the dates these events were held on.",
                 "validate": "required"
               },
               {
                 "dataType": "date",
                 "name": "activitiesEndDate",
-                "description": "Specific the dates these events were held on.",
+                "description": "Specify the dates these events were held on.",
                 "validate": [
                   {
                     "rule": "required"
@@ -23350,7 +23350,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -23366,7 +23366,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -24199,13 +24199,13 @@
                   {
                     "dataType": "date",
                     "name": "resAndDevStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required"
                   },
                   {
                     "dataType": "date",
                     "name": "resAndDevFinishDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": [
                       {
                         "rule": "required"
@@ -29782,7 +29782,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -29798,7 +29798,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -30692,7 +30692,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -30708,7 +30708,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -31396,13 +31396,13 @@
               {
                 "dataType": "date",
                 "name": "activitiesStartDate",
-                "description": "Specific the dates these events were held on.",
+                "description": "Specify the dates these events were held on.",
                 "validate": "required"
               },
               {
                 "dataType": "date",
                 "name": "activitiesEndDate",
-                "description": "Specific the dates these events were held on.",
+                "description": "Specify the dates these events were held on.",
                 "validate": [
                   {
                     "rule": "required"
@@ -31553,7 +31553,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -31569,7 +31569,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -32221,13 +32221,13 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required"
                   },
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": [
                       {
                         "rule": "required"
@@ -32422,7 +32422,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -32438,7 +32438,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -33183,7 +33183,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -33192,7 +33192,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -33516,7 +33516,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -33532,7 +33532,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -34214,13 +34214,13 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required"
                   },
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": [
                       {
                         "rule": "required"
@@ -34440,7 +34440,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -34456,7 +34456,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -34979,7 +34979,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -34988,7 +34988,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -35334,7 +35334,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -35350,7 +35350,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -35864,7 +35864,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -35873,7 +35873,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -36233,7 +36233,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -36249,7 +36249,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -37071,7 +37071,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -37087,7 +37087,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -37668,7 +37668,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -37684,7 +37684,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -38260,13 +38260,13 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required"
                   },
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": [
                       {
                         "rule": "required"
@@ -38389,7 +38389,7 @@
                 "width": "20%",
                 "type": "col",
                 "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "participationIndividualNumber",
@@ -38405,7 +38405,7 @@
                 "type": "col",
                 "width": "20%",
                 "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                 "items": [
                   {
                     "source": "firstNationIndividualNumber",
@@ -38999,7 +38999,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -39008,7 +39008,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -39375,7 +39375,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -39391,7 +39391,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
@@ -40106,7 +40106,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesStartDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "validate": "required",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.startDate"
@@ -40115,7 +40115,7 @@
                   {
                     "dataType": "date",
                     "name": "activitiesEndDate",
-                    "description": "Specific the dates these events were held on.",
+                    "description": "Specify the dates these events were held on.",
                     "computed": {
                       "expression": "x=find($context.owner.custom.dataSets, \"dataSetId\", dataSetId); x.endDate"
                     }
@@ -40449,7 +40449,7 @@
                     "width": "20%",
                     "type": "col",
                     "title": "Total number of people participating in the delivery of this service <br>(including First Nations people, paid employees, unpaid employees, and volunteers)<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "participationIndividualNumber",
@@ -40465,7 +40465,7 @@
                     "type": "col",
                     "width": "20%",
                     "title": "Total number of First Nations people participating in the delivery of this service, including paid employees, unpaid employees and volunteers<b style=\"color:red\">*</b>",
-                    "helpText": "Please record either the total number of individuals or the number of individuals in the group that delivered this service. If you have a mix of Individuals and groups, you should report them separately by adding a row.",
+                    "helpText": "Please record either the total number of First Nations individuals or the number of First Nations individuals in the group that delivered this service. If you have a mix of individuals and groups, please report on the number individuals. If reporting on the number of individuals is not appropriate, please report on the number of individuals in the group.",
                     "items": [
                       {
                         "source": "firstNationIndividualNumber",
