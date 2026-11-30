@@ -19936,7 +19936,7 @@
                 "behaviour": [
                   {
                     "condition": "structureType == \"Other infrastructure\"",
-                    "type": "enable"
+                    "type": "enable_and_clear"
                   }
                 ],
                 "validate": "required,maxSize[100]"
@@ -20228,17 +20228,6 @@
               },
               {
                 "dataType": "text",
-                "name": "otherInvestmentPriority",
-                "description": "Describe the investment priority if Other was selected",
-                "behaviour": [
-                  {
-                    "type": "enable",
-                    "condition": "\"Other\" in investmentPriorities2"
-                  }
-                ]
-              },
-              {
-                "dataType": "text",
                 "name": "invoicingThisActivity",
                 "constraints": [
                   "Yes",
@@ -20485,16 +20474,6 @@
                             "type": "select2Many"
                           }
                         ]
-                      },
-                      {
-                        "type": "row",
-                        "items": [
-                          {
-                            "source": "otherInvestmentPriority",
-                            "preLabel": "Other investment priority",
-                            "type": "text"
-                          }
-                        ]
                       }
                     ]
                   },
@@ -20727,13 +20706,7 @@
                             "type": "date"
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "col",
-                    "css": "span3 col-border-right",
-                    "items": [
+                      },
                       {
                         "type": "row",
                         "items": [
@@ -20745,6 +20718,10 @@
                         ]
                       }
                     ]
+                  },
+                  {
+                    "type": "literal",
+                    "source": "<h3>Asset Delivery Details</h3>"
                   },
                   {
                     "type": "col",
@@ -20788,7 +20765,7 @@
                           {
                             "preLabel": "Relevant permits/approvals obtained",
                             "source": "permitsObtained",
-                            "type": "selectMany"
+                            "type": "select2Many"
                           }
                         ]
                       }
@@ -20804,7 +20781,7 @@
                           {
                             "preLabel": "Design reference",
                             "source": "designReference",
-                            "type": "selectMany"
+                            "type": "select2Many"
                           }
                         ]
                       }
@@ -20820,7 +20797,7 @@
                           {
                             "preLabel": "Material choices and sustainability attributes, if applicable",
                             "source": "materialChoices",
-                            "type": "selectMany"
+                            "type": "select2Many"
                           }
                         ]
                       }
@@ -20852,7 +20829,7 @@
                           {
                             "preLabel": "Accessibility and safety features delivered",
                             "source": "safetyFeaturesDelivered",
-                            "type": "selectMany"
+                            "type": "select2Many"
                           }
                         ]
                       }
@@ -20868,7 +20845,7 @@
                           {
                             "preLabel": "Key milestones achieved this period",
                             "source": "milestonesAchieved",
-                            "type": "selectMany"
+                            "type": "select2Many"
                           }
                         ]
                       },
@@ -20894,7 +20871,8 @@
                           {
                             "preLabel": "Asset owner and custodianship arrangements",
                             "source": "assetArrangements",
-                            "type": "text"
+                            "type": "textarea",
+                            "rows": 2
                           }
                         ]
                       }
@@ -20926,7 +20904,7 @@
                           {
                             "preLabel": "As-built documentation/O&M manuals/warranties provided",
                             "source": "documentationProvided",
-                            "type": "selectMany"
+                            "type": "select2Many"
                           }
                         ]
                       }
