@@ -75,6 +75,7 @@ map = {
                 Terrain: L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'terrain'})
             },
             allowKnownShapesControl: true,
+            repairGeometry: true,
             knownShapesOptions: {
                 featuresServiceUrl: fcConfig.featuresService,
                 regionListUrl: fcConfig.regionListUrl

@@ -198,7 +198,7 @@
             if(loc != null && loc.type != null){
                 var geoJSON = self.convertOldSiteToFeatureCollection(site),
                     layerOptions = {
-                        style: ALA.MapUtils.validateGeoJSON(geoJSON) ? self.getStyleForSite(site) : Object.assign({}, self.styles.invalid),
+                        style: self.getStyleForSite(site),
                         wmsOptions: {
                             SLD_BODY: self.getSldBodyForSite(site)
                         }
@@ -259,9 +259,6 @@
                     if (!geoJSON) {
                         return;
                     }
-
-                    if (!ALA.MapUtils.validateGeoJSON(geoJSON))
-                        layerOptions.style = Object.assign({}, map.styles.invalid);
 
                     geoJSON.properties = geoJSON.properties || {};
                     geoJSON.properties.loc = loc;

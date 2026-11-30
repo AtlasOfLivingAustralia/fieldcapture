@@ -217,11 +217,6 @@
                 mapFeatures.style = getStyleForSite(site);
                 mapFeatures.sldBody = getSldBodyForSite(site);
                 map.replaceAllFeatures([mapFeatures]);
-                var siteGeoJSON =map.alaMap.getGeoJSON();
-                if (!ALA.MapUtils.validateGeoJSON(siteGeoJSON)) {
-                    // colour the geometry red if invalid
-                    map.alaMap.setStyle(INVALID_STYLE);
-                }
                 _.each(site.poi || [], function(poi) {
                     if (poi.geometry) {
                         map.addPOI(poi.geometry.decimalLatitude, poi.geometry.decimalLongitude, poi.name, {
