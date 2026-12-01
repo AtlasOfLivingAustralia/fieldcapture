@@ -1691,7 +1691,16 @@ function BulkCreateSiteViewModel (alaMap, config) {
     self.enablePopovers = function(nodes) {
         nodes = nodes || document;
         var popovers = $(nodes).find('[data-bs-toggle="popover"]');
-        [...popovers].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
+        [...popovers].map(popoverTriggerEl => {
+            new bootstrap.Popover(popoverTriggerEl);
+            // destroy popover when the element is removed from the DOM
+            ko.utils.domNodeDisposal.addDisposeCallback(popoverTriggerEl, function() {
+                var popover = bootstrap.Popover.getInstance(popoverTriggerEl);
+                if (popover) {
+                    popover.dispose();
+                }
+            });
+        });
     }
 
     self.isFeatureValid = function() {
