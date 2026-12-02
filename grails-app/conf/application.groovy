@@ -102,7 +102,7 @@ if (!collectory.baseURL) {
 }
 // spatial services
 if(!spatial.baseUrl){
-    spatial.baseUrl = "https://spatial-test.ala.org.au"
+    spatial.baseUrl = "https://spatial.test.ala.org.au"
 }
 if(!spatial.layersUrl){
     spatial.layersUrl = spatial.baseUrl + "/ws"
@@ -111,7 +111,7 @@ if(!spatial.geoserverUrl){
     spatial.geoserverUrl = spatial.baseUrl + "/geoserver"
 }
 if (!spatial.wms.url) {
-    spatial.wms.url = spatial.baseUrl + "/geoserver/ALA/wms?"
+    spatial.wms.url = spatial.baseUrl + "/geoserver/wms?"
 }
 if (!spatial.wms.cache.url) {
     spatial.wms.cache.url = spatial.baseUrl + "/geoserver/gwc/service/wms?"
@@ -227,6 +227,7 @@ userDetails.web.url = "${auth.baseUrl}/userdetails/"
 userDetails.api.url = "${auth.baseUrl}/userdetails/userDetails/"
 user.registration.url = "${auth.baseUrl}/userdetails/registration/createAccount"
 monitor.core.baseUrl = "https://dev.core-api.monitor.tern.org.au/api"
+monitor.enableDeterminerRoles = true
 security {
     cas {
         enabled = false
@@ -287,12 +288,16 @@ sites.known_shapes = [
         [id:'cl927',name:'Australian states', previousLayers : [
                 "cl22": 'Australian states - pre 2024'
         ]],
-        [id:'cl959', name:'Local Gov. Areas'],
+        [id:'cl11014', name:'Local Gov. Areas', previousLayers : [
+                "cl959": 'Local Gov. Areas - pre 2025'
+        ]],
         [id:'cl11194', name:'Australian Marine Parks (2024)']
 ]
 
 layers.elect = 'cl11225'
 layers.states = 'cl927'
+layers.countries.fid = 'cl932'
+layers.countries.displayNamesForAustralia = ['Australia']
 
 environments {
     development {

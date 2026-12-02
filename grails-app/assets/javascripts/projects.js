@@ -25,7 +25,6 @@
 //= require_self
 //= require prettytextdiff/jquery.pretty-text-diff.min.js
 //= require prettytextdiff/diff_match_patch.js
-//= require htmldiff.js
 
 /*
     Utilities for managing project representations.
@@ -1131,6 +1130,7 @@ function ProjectPageViewModel(project, sites, activities, userRoles, config) {
 
         var mapOptions = {
             zoomToBounds:true,
+            zoomToObject: true,
             zoomLimit:16,
             highlightOnHover:true,
             features:[],
@@ -1138,11 +1138,18 @@ function ProjectPageViewModel(project, sites, activities, userRoles, config) {
             wmsServerUrl: config.wmsServerUrl,
             leafletIconPath:options.leafletIconPath,
             useAlaMap: config.useAlaMap,
-            useGoogleBaseMap: config.useGoogleBaseMap,
-            fullscreenControl:false
+            useGoogleBaseMap: true,
+            fullscreenControl:false,
+            wmsLayerUrl: fcConfig.spatialWmsUrl,
+            wmsFeatureUrl: fcConfig.spatialWms + '?featureId='
         };
 
         var map = createMap(mapOptions);
+        // since map is created when the element was not visible, it requires a redraw to render base layer correctly
+        setTimeout(function (){
+            if (map && map.alaMap && map.alaMap.redraw)
+                map.alaMap.redraw();
+        }, 500);
 
         var sitesViewModel = new SitesViewModel(project.sites, map, options.mapFeatures, options.userIsEditor, project.projectId);
         ko.applyBindings(sitesViewModel, document.getElementById(options.bindingElementId));
@@ -1235,12 +1242,9 @@ function ProjectPageViewModel(project, sites, activities, userRoles, config) {
             }
 
         });
-        $(config.selectAllSelector).change(function() {
-            var checkbox = this;
-            // This lets knockout update the bindings correctly.
-            $sitesTable.find('tbody tr :checkbox').trigger('click');
-        });
+
         sitesViewModel.sitesFiltered(visibleIndicies());
+        sitesViewModel.selectAll(true);
         var $sitePhotoPoints = $(config.photoPointSelector);
         $sitePhotoPoints.find('a').click(function(e) {
             e.preventDefault();

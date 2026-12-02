@@ -24,7 +24,8 @@
             sldPolgonHighlightUrl: "${grailsApplication.config.getProperty('sld.polgon.highlight.url')}",
             featureService: "${createLink(controller: 'proxy', action:'feature')}",
             sitesPhotoPointsUrl:"${createLink(controller:'project', action:'projectSitePhotos', id:project.projectId)}",
-            useGoogleBaseMap: ${grails.util.Environment.current == grails.util.Environment.PRODUCTION}
+            poiIconUrl: "${assetPath(src: '/icons/poi.png')}",
+            useGoogleBaseMap: true
             },
             here = window.location.href;
     </script>
@@ -63,9 +64,15 @@
                             <g:link action="edit" id="${site.siteId}"><button type="button" class="btn btn-sm me-1"><i class="fa fa-edit"></i> Edit Site</button></g:link>
                         </g:if>
 
-                        <a href="${g.createLink(action:'downloadShapefile', id:site.siteId)}">
-                            <button type="button" class="btn btn-sm"><i class="fa fa-download"></i> Download ShapeFile</button>
-                        </a>
+                        <div class="btn-group" role="group" title="Download selected sites in specific formats">
+                            <button type="button" class="btn btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa fa-download"></i> Download
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="${g.createLink(action:'downloadShapefile', id:site.siteId, params:[format:'shp'])}">as Shapefile</a></li>
+                                <li><a class="dropdown-item" target="_blank" href="${g.createLink(action:'downloadShapefile', id:site.siteId, params:[format:'geojson'])}">as GeoJSON</a></li>
+                            </ul>
+                        </div>
                         <g:if test="${site?.extent?.geometry?.pid}">
                             <a href="${grailsApplication.config.getProperty('spatial.baseUrl')}/?pid=${site.extent.geometry.pid}" class=" ms-1 btn btn-sm"><i class="fa fa-external-link"></i> View in Spatial Portal</a>
                         </g:if>
@@ -178,7 +185,11 @@
 
 
         $(function(){
-
+            const INVALID_STYLE = {
+                color: "#f00",
+                fillOpacity: 0.2,
+                weight: 3
+            };
             var site = <fc:modelAsJavascript model="${site}"/>;
             $('#selectedProject').change(function() {
                 var projectId = $(this).val();
@@ -196,17 +207,21 @@
             else {
 
                 var map = createMap({
-                    useAlaMap:true,
                     mapContainerId:'smallMap',
                     useGoogleBaseMap:fcConfig.useGoogleBaseMap,
                     featureServiceUrl: fcConfig.featureService,
-                    wmsServerUrl: fcConfig.spatialWmsUrl
+                    wmsLayerUrl: fcConfig.spatialWmsUrl,
+                    wmsFeatureUrl: fcConfig.spatialWms + '?featureId='
                 });
 
+                mapFeatures.style = getStyleForSite(site);
+                mapFeatures.sldBody = getSldBodyForSite(site);
                 map.replaceAllFeatures([mapFeatures]);
                 _.each(site.poi || [], function(poi) {
                     if (poi.geometry) {
-                        map.addMarker(poi.geometry.decimalLatitude, poi.geometry.decimalLongitude, poi.name);
+                        map.addPOI(poi.geometry.decimalLatitude, poi.geometry.decimalLongitude, poi.name, {
+                            poiIconUrl: fcConfig.poiIconUrl
+                        });
                     }
                 });
 
@@ -226,8 +241,9 @@
 
 
 </asset:script>
-<asset:javascript src="site-bs4.js"/>
+<asset:javascript src="common-bs4.js"/>
 <asset:javascript src="leaflet-manifest.js"/>
+<asset:javascript src="site-bs4.js"/>
 <asset:deferredScripts/>
 
 </body>
