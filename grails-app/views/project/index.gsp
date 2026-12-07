@@ -24,6 +24,7 @@
                 activityDeleteUrl: "${createLink(controller: 'activity', action: 'ajaxDelete')}",
                 activityViewUrl: "${createLink(controller: 'activity', action: 'index')}",
                 siteCreateUrl: "${createLink(controller: 'site', action: 'createForProject', params: [projectId:project.projectId])}",
+                bulkCreateSitesUrl: "${createLink(controller: 'site', action: 'bulkCreate', params: [id: project.projectId])}",
                 siteSelectUrl: "${createLink(controller: 'site', action: 'select', params:[projectId:project.projectId, returnTo:createLink(controller: 'project', action: 'index', id: project.projectId)])}",
                 siteUploadUrl: "${createLink(controller: 'site', action: 'siteUpload', id: project.projectId)}",
                 starProjectUrl: "${createLink(controller: 'project', action: 'starProject')}",
@@ -33,6 +34,7 @@
                 spatialBaseUrl: "${grailsApplication.config.getProperty('spatial.baseUrl')}",
                 spatialWmsCacheUrl: "${grailsApplication.config.getProperty('spatial.wms.cache.url')}",
                 spatialWmsUrl: "${grailsApplication.config.getProperty('spatial.wms.url')}",
+                spatialWms: "${createLink(controller: 'proxy', action: 'feature')}",
                 geoserverUrl: "${grailsApplication.config.getProperty('spatial.geoserverUrl')}",
                 sldPolgonDefaultUrl: "${grailsApplication.config.getProperty('sld.polgon.default.url')}",
                 sldPolgonHighlightUrl: "${grailsApplication.config.getProperty('sld.polgon.highlight.url')}",
@@ -50,7 +52,7 @@
                 createBlogEntryUrl: "${createLink(controller: 'blog', action:'create', params:[projectId:project.projectId, returnTo:createLink(controller: 'project', action: 'index', id: project.projectId, fragment: 'overview')])}",
                 editBlogEntryUrl: "${createLink(controller: 'blog', action:'edit', params:[projectId:project.projectId, returnTo:createLink(controller: 'project', action: 'index', id: project.projectId, fragment: 'overview')])}",
                 deleteBlogEntryUrl: "${createLink(controller: 'blog', action:'delete', params:[projectId:project.projectId])}",
-                shapefileDownloadUrl: "${createLink(controller:'project', action:'downloadShapefile', id:project.projectId)}",
+                siteDownloadUrl: "${createLink(controller:'project', action:'downloadSite', id:project.projectId)}",
                 regenerateStageReportsUrl: "${createLink(controller:'project', action:'regenerateStageReports', id:project.projectId)}",
                 previewStageReportUrl: "${createLink(controller:'project', action:'previewStageReport')}",
                 projectReportUrl: "${createLink(controller:'project', action:'projectReport', id:project.projectId)}",
@@ -65,6 +67,7 @@
                 rejectReportUrl: "${createLink(controller: 'project', action: 'ajaxRejectReport', id:project.projectId)}/",
                 cancelReportUrl: "${createLink(controller: 'project', action: 'ajaxCancelReport', id:project.projectId)}/",
                 unCancelReportUrl: "${createLink(controller: 'project', action: 'ajaxUnCancelReport', id:project.projectId)}/",
+                updateReportDueDateUrl: "${createLink(controller: 'project', action: 'ajaxUpdateReportDueDate', id:project.projectId)}",
                 resetReportUrl: "${createLink(controller:'project', action:'resetReport', id:project.projectId)}",
                 adjustReportUrl: "${createLink(controller:'project', action:'adjustReport', id:project.projectId)}",
                 reportOwner: {projectId: '${project.projectId}', endDate: '${project.plannedEndDate}', startDate: '${project.plannedStartDate}'},
@@ -87,7 +90,7 @@
                 listOfElectoratesUrl: "${createLink(controller:'project', action:'spatialFeatures', params: [layerId: "${grailsApplication.config.getProperty('layers.elect')}", intersectWith: "${grailsApplication.config.getProperty('layers.states')}"])}",
                 spinnerUrl: "${asset.assetPath(src:'loading.gif')}",
                 projectSitesUrl: "${createLink(action:'ajaxProjectSites', id:project.projectId)}",
-                useGoogleBaseMap: ${grails.util.Environment.current == grails.util.Environment.PRODUCTION},
+                useGoogleBaseMap: true,
                 meriPlanUploadUrl: "${createLink(controller:'project', action:'uploadMeriPlan', id:project.projectId)}",
                 leafletIconPath: "${assetPath(src:'leaflet-0.7.7/images')}",
                 approvedMeriPlanHistoryUrl: "${createLink(action:"approvedMeriPlanHistory", id:project.projectId)}",
@@ -116,6 +119,7 @@
                 speciesImageUrl:"${createLink(controller:'species', action:'speciesImage')}",
                 speciesProfileUrl:"${createLink(controller:'species', action:'speciesProfile')}",
                 minutesToIngestDataSet: ${grailsApplication.config.getProperty('bdr.api.minutesToIngestDataSet', Integer, 30)},
+                poiIconUrl: "${assetPath(src: '/icons/poi.png')}"
 
             },
             here = "${createLink(action:'index', id: project.projectId)}";
@@ -296,7 +300,7 @@ var config = {
     wmsServerUrl: fcConfig.geoserverUrl,
     spinnerUrl: fcConfig.spinnerUrl,
     sitesPhotoPointsUrl:fcConfig.sitesPhotoPointsUrl,
-    useGoogleBaseMap: fcConfig.useGoogleBaseMap && supportsGoogleMutant(),
+    useGoogleBaseMap: true,
     meriStorageKey:PROJECT_DETAILS_KEY,
     activityBasedReporting: ${Boolean.valueOf(projectContent.admin.config.activityBasedReporting)},
             minimumProjectEndDate: '${projectContent.admin.minimumProjectEndDate?:null}',
@@ -328,7 +332,15 @@ var config = {
     config.services = services;
 
     config.useRlpTemplate = ${config.getProjectTemplate() == au.org.ala.merit.config.ProgramConfig.ProjectTemplate.RLP};
-    config.useServiceOutcomesModel = ${config.program?.config?.meriPlanContents?.find{it.template == 'serviceOutcomeTargets'} != null};
+    config.useServiceOutcomesModel = ${config.program?.config?.meriPlanContents?.find{it.template?.startsWith('serviceOutcomeTargets')} != null};
+    config.separateTargetsPerOutcome = ${config.program?.config?.meriPlanContents?.find{it.template.startsWith('serviceOutcomeTargets')}?.model?.separateTargetsPerOutcome ?: false};
+    <g:if test="${config.program?.config?.meriPlanTemplate == 'rlpMeriPlan'}">
+        config.outcomeStatementsConfig = [{outcomeType:'short', minimumNumberOfOutcomes:1}, {outcomeType:'mid', minimumNumberOfOutcomes:0}];
+    </g:if>
+    <g:else>
+        config.outcomeStatementsConfig = <fc:modelAsJavascript model="${config.program?.config?.meriPlanContents?.findAll{it.template == 'outcomeStatements'}?.collect{[outcomeType:it.model.outcomeType?:'short', minimumNumberOfOutcomes:it.model.minimumNumberOfOutcomes?:0]}}" default="{}"/>;
+    </g:else>
+
     config.riskModel = "${config.riskModel()}";
     config.keyThreatCodes  = <fc:modelAsJavascript model="${config.program?.config?.keyThreatCodes ?: []}"/>;
     config.priorityPlaces = <fc:modelAsJavascript model="${config.program?.config?.priorityPlaces ?: []}"/>;
@@ -358,6 +370,7 @@ var config = {
     config.minutesToIngestDataSet = fcConfig.minutesToIngestDataSet;
     project.mapFeatures = $.parseJSON('${mapFeatures?.encodeAsJavaScript()}');
     config.projectTags = <fc:modelAsJavascript model="${projectContent.admin.tags}" default="[]"/>;
+    config.targetPeriods = <fc:modelAsJavascript model="${projectContent.admin?.forecastPeriods ?: []}"/>;
     var viewModel = new ProjectPageViewModel(project, project.sites, project.activities || [], userRoles, config);
     viewModel.loadPrograms(programs);
     viewModel.loadStatesAndElectorates();
@@ -448,7 +461,7 @@ var config = {
                 };
                 if (config.useAlaMap) {
                     sitesTabOptions.mapFeatures = {};
-                    sitesTabOptions.useGoogleBaseMap = config.useGoogleBaseMap;
+                    sitesTabOptions.useGoogleBaseMap = true;
                     var sitesList = $('#'+sitesTabOptions.bindingElementId);
                     sitesList.children().hide();
                     sitesList.append('<image class="sites-spinner" width="50" height="50" src="'+sitesTabOptions.spinnerUrl+'" alt="Loading"/>');
@@ -540,6 +553,7 @@ var config = {
 
 </asset:script>
 <asset:javascript src="common-bs4.js"/>
+<asset:javascript src="leaflet-manifest.js"/>
 <asset:javascript src="tab-init.js"/>
 <asset:javascript src="select2/js/select2.full.js"/>
 <asset:javascript src="select2-dropdown-placement-override.js"/>
@@ -549,7 +563,6 @@ var config = {
 
 <asset:javascript src="forms-manifest.js"/>
 <asset:javascript src="speciesModel.js"/>
-<asset:javascript src="leaflet-manifest.js"/>
 <asset:javascript src="feature.js"/>
 <asset:deferredScripts/>
 </body>

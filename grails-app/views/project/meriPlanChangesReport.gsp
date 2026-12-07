@@ -99,6 +99,7 @@
         $("#secondary-assets").prettyTextDiff({cleanup: true});
         $("#outcome-statements td").prettyTextDiff({cleanup: true});
         $("#project-partnerships td").prettyTextDiff({cleanup: true});
+        $("th.period-changes").prettyTextDiff({cleanup: true});
 
         });
 
@@ -106,6 +107,7 @@
 </div>
 <g:render template="/shared/pdfInstructions"/>
 <asset:javascript src="common-bs4.js"/>
+<asset:javascript src="leaflet-manifest.js"/>
 <asset:javascript src="projects.js"/>
 <asset:javascript src="forms-manifest.js"/>
 <asset:javascript src="speciesModel.js"/>

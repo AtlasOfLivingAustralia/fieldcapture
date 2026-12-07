@@ -35,10 +35,11 @@
                 noImageUrl: "${assetPath(src:'nophoto.png')}",
                 context:<fc:modelAsJavascript model="${context}"/>,
                 prepopUrlPrefix:"${grailsApplication.config.getProperty('grails.serverURL')}",
-                useGoogleBaseMap: ${grails.util.Environment.current == grails.util.Environment.PRODUCTION},
+                useGoogleBaseMap: true,
                 unlockActivityUrl: "${createLink(controller:'activity', action:'ajaxUnlock')}/<fc:currentUserId/>",
                 projectTargetsAndScoresUrl: "${createLink(controller:'project', action:'targetsAndScoresForActivity', id:activity.projectId, params:[activityId:activity.activityId])}",
-                initialScrollPositionDelay: "${grailsApplication.config.getProperty('reports.initialScrollPositionDelay') ?: 1000}"
+                initialScrollPositionDelay: "${grailsApplication.config.getProperty('reports.initialScrollPositionDelay') ?: 1000}",
+                validateShapesUrl: "${createLink(controller: 'site', action: 'isGeometryWithinAustralia')}"
             },
             here = document.location.href;
             <g:if test="${selectableFeaturesUrl}">
@@ -52,7 +53,10 @@
 
 <body>
 <g:render template="/output/mapInDialogEditTemplate" plugin="ecodata-client-plugin"/>
-
+<div id="spinner" class="spinner"
+     style="position: fixed;top: 50%;left: 50%;margin-left: -50px;margin-top: -50px;text-align:center;z-index:1234;overflow: auto;width: 100px;height: 102px;">
+    <asset:image id="img-spinner" width="50" height="50" src="loading.gif" alt="Loading"/>
+</div>
 <div class="${containerType} validationEngineContainer" id="validation-container">
     <div id="koActivityMainBlock">
         <g:if test="${!printView}">
@@ -99,6 +103,7 @@
 <g:render template="/shared/attachDocument"/>
 
 <asset:javascript src="common-bs4.js"/>
+<asset:javascript src="leaflet-manifest.js"/>
 <asset:javascript src="enterActivityData.js"/>
 
 <script type="text/javascript">
@@ -171,7 +176,7 @@
                 });
                 if (planningFeatures.length > 0) {
                     allFeatures.unshift({
-                        type: 'Feature Collection',
+                        type: 'FeatureCollection',
                         features: planningFeatures,
                         properties: {category: planningSitesCategory, name: planningSitesCategory}
                     });

@@ -1,7 +1,7 @@
 
 <div class="tab-pane" id="mapView">
     <div class="map-box">
-        <div id="map" style="width: 100%; height: 100%;"></div>
+        <div id="map" style="width: 100%; height: 100%;" data-leaflet-img="${assetPath(src: 'leaflet/images/')}"></div>
     </div>
     <div style=" float: right;" id="map-info">
         <span id="numberOfProjects">${projectCount ?: 0}</span> projects with <span id="numberOfSites">[calculating]</span>
@@ -36,6 +36,15 @@
 </div>
 
 <asset:script>
+    const HEATMAP_POINT_THRESHOLD = 100, POINT = "Point", CIRCLEMARKER = "CircleMarker";
+    var projectLinkPrefix = "${createLink(controller:'project')}/";
+    var siteLinkPrefix = "${createLink(controller:'site')}/";
+    var heatLayer = null;
+    var heatZoomHandler = null;
+    var resetControl = null;
+    var legendControl = null;
+    var siteRendering = null;
+    var activeLayer = null;
 
     function generateMap(facetList, markBy, mapOptions) {
 
@@ -72,15 +81,10 @@
 
             var features = [];
             var projectIdMap = {};
-            var bounds = new google.maps.LatLngBounds();
             var geoPoints = data;
             var legends = [];
-            var heatMapPoints = [];
 
             if (geoPoints.total) {
-                var projectLinkPrefix = "${createLink(controller:'project')}/";
-                var siteLinkPrefix = "${createLink(controller:'site')}/";
-
                 if (geoPoints.total > 0) {
                     var staticColors =
                             ['#458B00','#FF0000','#FF00FF','#282828','#8B4513','#FF8000','#1E90FF','#a549f6','#20988e','#afaec9',
@@ -93,7 +97,7 @@
                         legend.count = facet.count;
                         legends.push(legend);
                     });
-                    var useHeatMap = (!facetsUsed && geoPoints.projects.length > 250 && (!geoPoints.selectedFacetTerms || geoPoints.selectedFacetTerms.length == 0));
+
                     $.each(geoPoints.projects, function(j, project) {
 
                         var projectId = project.projectId
@@ -104,40 +108,51 @@
 
                                 var lat = parseFloat(el.loc.lat);
                                 var lon = parseFloat(el.loc.lon);
-                                var latLng = new google.maps.LatLng(lat,lon);
                                 if (!isNaN(lat) && !isNaN(lon)) {
                                     if (lat >= -90 && lat <=90 && lon >= -180 && lon <= 180) {
-
                                         var point = {
-                                            type: "dot",
-                                            id: projectId,
-                                            name: projectName,
-                                            popup: generatePopup(projectLinkPrefix,projectId,projectName,project.org,siteLinkPrefix,el.siteId, el.siteName),
-                                            latitude:lat,
-                                            longitude:lon,
-                                            color: "-1"
-                                        }
+                                            type: "Feature",
+                                            properties: {
+                                                point_type: CIRCLEMARKER,
+                                                projectId: projectId,
+                                                projectName: projectName,
+                                                orgName: el.orgName,
+                                                siteId: el.siteId,
+                                                siteName: el.siteName,
+                                                legendName: el.legendName,
+                                                createPopupContent: generatePopup,
+                                                style: {
+                                                    fillColor: '#00f',
+                                                    color: '#00f',
+                                                    weight: 4
+                                                }
+                                            },
+                                            geometry: {
+                                                type: POINT,
+                                                coordinates: [lon, lat]
+                                            }
+                                        };
 
                                         if(el.index !== undefined && el.index != null){
-                                            point.color = legends[el.index].color;
-                                            point.legendName = el.legendName;
+                                            point.properties.style = {
+                                                color: legends[el.index].color,
+                                                weight: 2,
+                                                fillOpacity: 0.5
+                                            };
+                                            point.properties.legendName = el.legendName;
                                         }
                                         features.push(point);
 
                                         if (projectId) {
                                             projectIdMap[projectId] = true;
                                         }
-
-                                        if (useHeatMap) {
-                                            heatMapPoints.push(latLng);
-                                        }
-                                        bounds.extend(latLng);
                                     }
                                 }
 
                             });
                         }
                     });
+
 
                     if (facetList && facetList.length > 0) {
                         // convert projectIdMap to a list and add to global var
@@ -158,74 +173,143 @@
 
 
             var numSitesHtml = "";
-            var siteCount = features.length || heatMapPoints.length;
+            var siteCount = features.length;
             if(siteCount > 0){
                 numSitesHtml = siteCount + " sites";
             } else {
                 numSitesHtml = "0 sites <span class=\"label bg-danger\">No georeferenced points for the selected projects</span>";
             }
             $("#numberOfSites").html(numSitesHtml);
-
-            initialiseMap(features, bounds, mapOptions);
-
-            if (heatMapPoints.length > 0) {
-
-                var heatMap = new google.maps.visualization.HeatmapLayer({
-                    data: heatMapPoints,
-                    map: alaMap.map,
-                    maxIntensity:100,
-                    disapating:true
-                    });
-
-                var toggleMarkers = function(features, value) {
-                    for (var f in features) {
-                        if (features.hasOwnProperty(f)) {
-                            var feature = features[f];
-                            for (var i=0; i<feature.length; i++) {
-                                if (typeof feature[i].setMap == 'function') {
-                                    feature[i].setMap(value);
-                                }
-                            }
-
-                        }
-
-                    }
-                };
-                var ZOOM_THRESHOLD = 8;
-
-                alaMap.hideMarkers = function() {
-                    toggleMarkers(alaMap.featureIndex, null);
-                };
-                alaMap.showMarkers = function() {
-                    toggleMarkers(alaMap.featureIndex, alaMap.map);
-                };
-
-                alaMap.map.addListener('zoom_changed', function() {
-                    var oldZoom = alaMap.zoom;
-                    var newZoom = alaMap.map.getZoom();
-                    alaMap.zoom = newZoom;
-
-                    if ((!oldZoom || oldZoom > ZOOM_THRESHOLD) && newZoom <= ZOOM_THRESHOLD) {
-                        alaMap.hideMarkers();
-                    }
-                    else if ((!oldZoom || oldZoom <= ZOOM_THRESHOLD) && newZoom > ZOOM_THRESHOLD) {
-                        alaMap.showMarkers();
-                    }
-                });
-
-                if (alaMap.map.getZoom() <= ZOOM_THRESHOLD) {
-                    alaMap.hideMarkers();
-                }
-            }
-            mapBounds = bounds;
             features.length > 0 ? showLegends(legends) : "";
+            initialiseMap([], mapOptions);
+            siteRendering && siteRendering.dispose();
+            siteRendering = setupSiteRendering(
+                alaMap.map,
+                features
+            );
 
             }).fail(function (request, status, error) {
                 console.error("AJAX error", status, error);
             });
     }
 
-    function initialiseMap(features, bounds, mapOptions){
+    function isFacetSelected(){
+        return $('#mapchange').val() != "-1";
+    }
+
+    function selectedLegends() {
+        var selected = [];
+        $('input[type="checkbox"][class="legendSelection"]:checked').each(function() {
+            selected.push($(this).val());
+        });
+        return selected;
+    }
+
+    function heatMax(map, latLngs, radius, blur, pct) {
+        var cell = (radius + blur) / 2, counts = {};
+        latLngs.forEach(function (ll) {
+            var p = map.latLngToContainerPoint(ll);
+            var k = Math.floor(p.x / cell) + ':' + Math.floor(p.y / cell);
+            counts[k] = (counts[k] || 0) + 1;
+        });
+        var v = Object.keys(counts).map(function (k) { return counts[k]; }).sort(function (a, b) { return a - b; });
+        return v.length ? Math.max(1, v[Math.floor(pct * (v.length - 1))]) : 1;
+    }
+
+    function setupSiteRendering(mapAla, points) {
+        var map = mapAla.getMapImpl();
+        var zoomThreshold = 8;
+        var activeMode = null;
+        var featureLayer = null;
+        mapAla.setZoomToObject(false);
+        map.eachLayer(function(layer) {
+            if (layer instanceof L.FeatureGroup) {
+                featureLayer = layer;
+            }
+        });
+
+        function clearActiveLayer() {
+            if (!activeLayer) {
+                return;
+            }
+
+            map.removeLayer(activeLayer);
+
+            if (activeLayer instanceof L.LayerGroup) {
+                activeLayer.clearLayers();
+            }
+
+            activeLayer = null;
+        }
+
+        function render() {
+            var selections = selectedLegends();
+            var mode = map.getZoom() <= zoomThreshold ? 'heat' : 'markers';
+
+            clearActiveLayer();
+            (featureLayer.getLayers() || []).forEach(function(layer) {
+                if (layer instanceof L.CircleMarker) {
+                    featureLayer.removeLayer(layer);
+                }
+            });
+            alaMap.allMarkers = [];
+            alaMap.featureIndex = {};
+            activeMode = mode;
+            var bounds = map.getBounds().pad(0.1);
+            var latLngs = []
+            var pointsInBounds = points.filter(function(point) {
+                var latLng = L.latLng(
+                    point.geometry.coordinates[1],
+                    point.geometry.coordinates[0],
+                    1
+                );
+
+                var boundsContains = bounds.contains(latLng),
+                    facetSelected = isFacetSelected();
+                if (boundsContains && !facetSelected) {
+                    latLngs.push(latLng);
+                    return true;
+                }
+                else if (boundsContains && facetSelected) {
+                    if(selections.indexOf(point.properties.legendName) >= 0) {
+                        latLngs.push(latLng);
+                        return true;
+                    }
+                }
+
+                return false;
+            });
+
+            if (mode === 'heat' && pointsInBounds.length > HEATMAP_POINT_THRESHOLD) {
+                var radius = 25, blur = 15,
+                    max = heatMax(map, latLngs, radius, blur, 0.95),
+                    toZoom = zoomThreshold - map.getZoom();
+                activeLayer = L.heatLayer(latLngs, {
+                    max: Math.floor(max / Math.pow(2, toZoom)),
+                    maxZoom: zoomThreshold,
+                    radius: radius,
+                    blur: blur,
+                    minOpacity: 0.05
+                }).addTo(map);
+
+                return;
+            }
+
+            alaMap.replaceAllFeatures(pointsInBounds, true);
+        }
+
+        map.on('moveend', render);
+        render();
+        return {
+            render: render,
+            dispose: function dispose() {
+                map.off('moveend', render);
+                clearActiveLayer();
+            }
+        };
+    };
+
+    function initialiseMap(features, mapOptions){
 
         var defaults = {
             includeLegend: true
@@ -233,7 +317,7 @@
         var config = $.extend({}, defaults, mapOptions);
 
         var mapData = {
-            "zoomToBounds": true,
+            "zoomToBounds": false,
             "zoomLimit": 12,
             "highlightOnHover": false,
             "features": features
@@ -246,47 +330,31 @@
             layer.excludeBounds = true;
             mapData.features.push(layer);
         });
-
+        // Zoom into Australia, current default is 3.
+        alaMap.defaultZoom = 4;
         init_map_with_features({
                     mapContainer: "map",
                     zoomToBounds:true,
                     scrollwheel: false,
+                    assignNameEnabled: false,
                     zoomLimit:16,
+                    spatialWmsUrl: "${grailsApplication.config.getProperty('spatial.wms.url')}",
                     featureService: "${createLink(controller: 'proxy', action:'feature')}",
                     wmsServer: "${grailsApplication.config.getProperty('spatial.geoserverUrl')}"
                 },
                 mapData
         );
 
-        if (!bounds.isEmpty()) {
-            alaMap.map.fitBounds(bounds);
-        } else {
-            alaMap.map.setZoom(4);
-        }
-
-
-        // Create the DIV to hold the control and
-        // call the HomeControl() constructor passing
-        // in this DIV.
-
-        var homeControlDiv = document.createElement('div');
-        var homeControl = new HomeControl(homeControlDiv, alaMap.map);
-        homeControlDiv.index = 2;
-        alaMap.map.controls[google.maps.ControlPosition.BOTTOM_LEFT].push(homeControlDiv);
-
-        if (config.includeLegend) {
-            var homeToggleControlDiv = document.createElement('div');
-            var toggleControl = new HomeToggleControl(homeToggleControlDiv, alaMap.map);
-            homeToggleControlDiv.index = 1;
-            alaMap.map.controls[google.maps.ControlPosition.BOTTOM_LEFT].push(homeToggleControlDiv);
-        }
+        initialiseMapControls(config.includeLegend);
     }
 
 
-    function generatePopup(projectLinkPrefix, projectId, projectName, orgName, siteLinkPrefix, siteId, siteName){
-
-        //console.log('Generating popup for ' + siteId);
-
+    function generatePopup(){
+        var projectId = this.projectId,
+            projectName = this.projectName,
+            orgName = this.orgName,
+            siteId = this.siteId,
+            siteName = this.siteName;
         var html = "<div class='projectInfoWindow'>";
 
         if (projectId && projectName) {
@@ -302,70 +370,22 @@
         return html;
     }
 
-    function HomeControl(controlDiv, map) {
 
-        // Set CSS styles for the DIV containing the control
-        // Setting padding to 5 px will offset the control
-        // from the edge of the map
-        controlDiv.style.padding = '5px';
-
-        // Set CSS for the control border
-        var controlUI = document.createElement('div');
-        controlUI.style.backgroundColor = 'white';
-        controlUI.style.borderStyle = 'solid';
-        controlUI.style.borderWidth = '1px';
-        controlUI.style.cursor = 'pointer';
-        controlUI.style.textAlign = 'center';
-        controlUI.title = 'Click to set the map to show all sites';
-        controlDiv.appendChild(controlUI);
-
-        // Set CSS for the control interior
-        var controlText = document.createElement('div');
-        controlText.style.fontFamily = 'Arial,sans-serif';
-        controlText.style.fontSize = '12px';
-        controlText.style.paddingLeft = '6px';
-        controlText.style.paddingRight = '6px';
-        controlText.innerHTML = '<b>Reset</b>';
-        controlUI.appendChild(controlText);
-
-        // Setup the click event listeners
-        google.maps.event.addDomListener(controlUI, 'click', function() {
-            alaMap.map.fitBounds(mapBounds);
-        });
-
-    }
+    function initialiseMapControls(includeLegend) {
+        if (!resetControl) {
+            alaMap.map.addButton('<div><i class="fa fa-refresh align-middle" title="Reset map view"></i></div>', function () {
+                alaMap.map.fitBounds();
+            },'bottomright');
+            resetControl = true;
+        }
 
 
-    function HomeToggleControl(controlDiv, map) {
-
-        // Set CSS styles for the DIV containing the control
-        // Setting padding to 5 px will offset the control
-        // from the edge of the map
-        controlDiv.style.padding = '5px';
-
-        // Set CSS for the control border
-        var controlUI = document.createElement('div');
-        controlUI.style.backgroundColor = 'white';
-        controlUI.style.borderStyle = 'solid';
-        controlUI.style.borderWidth = '1px';
-        controlUI.style.cursor = 'pointer';
-        controlUI.style.textAlign = 'center';
-        controlUI.title = 'Click to set the map to show all sites';
-        controlDiv.appendChild(controlUI);
-
-        // Set CSS for the control interior
-        var controlText = document.createElement('div');
-        controlText.style.fontFamily = 'Arial,sans-serif';
-        controlText.style.fontSize = '12px';
-        controlText.style.paddingLeft = '6px';
-        controlText.style.paddingRight = '6px';
-        controlText.innerHTML = '<i class="icon-list"></i>';
-        controlUI.appendChild(controlText);
-        // Setup the click event listeners
-        google.maps.event.addDomListener(controlUI, 'click', function() {
-           $("#map-legend").toggle();
-        });
-
+        if (includeLegend && !legendControl) {
+            alaMap.map.addButton('<i class="fa fa-bars align-middle" title="Toggle map legend"></i>', function () {
+                $("#map-legend").toggle();
+            },'topleft');
+            legendControl = true;
+        }
     }
 
     function showLegends(legends){
@@ -399,8 +419,11 @@
                '<td width="200">'+legend.legendName + ' (' + legend.count + ')</td></tr>');
         });
         $('input[type="checkbox"][class="legendSelection"]').change(function() {
-            var map = $('#'+this.id).prop('checked') ? alaMap.map : null;
-            alaMap.toggleMarkerVisibility(this.value, map);
+            var visible = $('#'+this.id).prop('checked');
+            // hides unselected legends on the map
+            alaMap.toggleMarkerVisibility(this.value, visible);
+            // re-render heatmap if it is active, to ensure that the heatmap is only showing the selected legends
+            siteRendering.render();
         });
     }
 

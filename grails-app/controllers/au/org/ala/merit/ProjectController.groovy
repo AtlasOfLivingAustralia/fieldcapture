@@ -20,7 +20,7 @@ import static ReportService.ReportMode
 
 class ProjectController {
 
-    static allowedMethods =  [listProjectInvestmentPriorities: 'GET', ajaxUpdate: 'POST']
+    static allowedMethods =  [listProjectInvestmentPriorities: 'GET', ajaxUpdate: 'POST', ajaxUpdateReportDueDate: 'POST']
     static defaultAction = "index"
     static ignore = ['action', 'controller', 'id', 'planStatus', 'hubId', 'projectId', 'isMERIT']
     static final ADMIN_ONLY_FIELDS = ['config', 'programId', 'associatedProgram', 'associatedSubProgram', 'grantId', 'status', 'organisationId', 'orgIdSvcProvider']
@@ -212,6 +212,7 @@ class ProjectController {
         List downloadableProtocols = downloadableProtocols()
         boolean resyncEnabled = userService.userIsAlaOrFcAdmin() && user?.isCaseManager
         boolean showExternalIds = userService.userHasReadOnlyAccess() || userService.userIsSiteAdmin()
+        List<Map> forecastPeriods = projectService.generateTargetPeriods(project, config)
         def model = [overview       : [label: 'Overview', visible: true, default: true, type: 'tab', publicImages: imagesModel, displayOutcomes: false, blog: blog, hasNewsAndEvents: hasNewsAndEvents, hasProjectStories: hasProjectStories, canChangeProjectDates: canChangeProjectDates, outcomes:project.outcomes, objectives:config.program?.config?.objectives, showExternalIds:showExternalIds],
                      documents      : [label: 'Documents', visible: config.includesContent(ProgramConfig.ProjectContent.DOCUMENTS), type: 'tab', user:user, template:'docs', activityPeriodDescriptor:config.activityPeriodDescriptor ?: 'Stage'],
                      details        : [label: 'MERI Plan', default: false, disabled: !meriPlanEnabled, visible: meriPlanVisible, meriPlanVisibleToUser: meriPlanVisibleToUser, risksAndThreatsVisible: canViewRisks, announcementsVisible: true, project:project, type: 'tab', template:'viewMeriPlan', meriPlanTemplate:MERI_PLAN_TEMPLATE+'View', config:config, activityPeriodDescriptor:config.activityPeriodDescriptor ?: 'Stage'],
@@ -219,7 +220,7 @@ class ProjectController {
                      site           : [label: 'Sites', visible: config.includesContent(ProgramConfig.ProjectContent.SITES), disabled: !user?.hasViewAccess, editable:user?.isEditor, type: 'tab', template:'projectSites'],
                      dashboard      : [label: 'Dashboard', visible: config.includesContent(ProgramConfig.ProjectContent.DASHBOARD), disabled: !user?.hasViewAccess, type: 'tab'],
                      datasets       : [label: 'Data set summary', visible: datasetsVisible, template: '/project/dataset/dataSets', downloadableProtocols: downloadableProtocols, supportedFormats:bdrDataSetSupportedFormats(), enableProjectDataSetsDownload:enableProjectDataSetsDownload, resyncEnabled: resyncEnabled, type:'tab'],
-                     admin          : [label: 'Admin', visible: adminTabVisible, user:user, type: 'tab', template:'projectAdmin', project:project, canChangeProjectDates: canChangeProjectDates, minimumProjectEndDate:minimumProjectEndDate, showMERIActivityWarning:true, showAnnouncementsTab: showAnnouncementsTab, showSpecies:true, meriPlanTemplate:MERI_PLAN_TEMPLATE, showMeriPlanHistory:showMeriPlanHistory, requireMeriPlanApprovalReason:Boolean.valueOf(config.supportsMeriPlanHistory),  config:config, activityPeriodDescriptor:config.activityPeriodDescriptor ?: 'Stage', canRegenerateReports: canRegenerateReports, hasSubmittedOrApprovedFinalReportInCategory: hasSubmittedOrApprovedFinalReportInCategory, canModifyMeriPlan: canModifyMeriPlan, showRequestLabels:config.supportsParatoo, outcomeStartIndex:outcomeStartIndex, tags:tags]]
+                     admin          : [label: 'Admin', visible: adminTabVisible, user:user, type: 'tab', template:'projectAdmin', project:project, canChangeProjectDates: canChangeProjectDates, minimumProjectEndDate:minimumProjectEndDate, showMERIActivityWarning:true, showAnnouncementsTab: showAnnouncementsTab, showSpecies:true, meriPlanTemplate:MERI_PLAN_TEMPLATE, showMeriPlanHistory:showMeriPlanHistory, requireMeriPlanApprovalReason:Boolean.valueOf(config.supportsMeriPlanHistory),  config:config, activityPeriodDescriptor:config.activityPeriodDescriptor ?: 'Stage', canRegenerateReports: canRegenerateReports, hasSubmittedOrApprovedFinalReportInCategory: hasSubmittedOrApprovedFinalReportInCategory, canModifyMeriPlan: canModifyMeriPlan, forecastPeriods:forecastPeriods, showRequestLabels:config.supportsParatoo, outcomeStartIndex:outcomeStartIndex, tags:tags]]
 
         if (template == MERI_ONLY_TEMPLATE) {
             model = [details:model.details]
@@ -246,11 +247,11 @@ class ProjectController {
             model.details.visible = model.details.visible && userHasViewAccess
 
             boolean reportsVisible = config.includesContent(ProgramConfig.ProjectContent.REPORTING) && userHasViewAccess
-
-            Map reportingTab = [label: 'Reporting', visible:reportsVisible, type:'tab', template:'projectReporting', reports:project.reports, stopBinding:true, services: config.services, scores:scores, hideDueDate:true, isAdmin:user?.isAdmin, isGrantManager:user?.isCaseManager, declarationTemplate:config.getDeclarationTemplate()]
+            boolean showDueDates = config.showReportDueDates
+            Map reportingTab = [label: 'Reporting', visible:reportsVisible, type:'tab', template:'projectReporting', reports:project.reports, stopBinding:true, services: config.services, scores:scores, hideDueDate:!showDueDates, isAdmin:user?.isAdmin, isGrantManager:user?.isCaseManager, declarationTemplate:config.getDeclarationTemplate()]
             if (reportingTab.visible) {
                 reportingTab.reportOrder = config?.projectReports?.collect{
-                    [category:it.category, description:it.description, banner:it.banner, rejectionReasonCategoryOptions:it.rejectionReasonCategoryOptions?:[]]}?.unique({it.category}) ?: []
+                    [category:it.category, description:it.description, banner:it.banner, rejectionReasonCategoryOptions:it.rejectionReasonCategoryOptions?:[], dependsOn: it.dependsOn]}?.unique({it.category}) ?: []
                 project.reports?.each { Map report ->
                     ReportConfig reportConfig = ((ProgramConfig)config).findProjectReportConfigForReport(report)
                     report.isAdjustable = reportConfig?.isAdjustable()
@@ -525,9 +526,16 @@ class ProjectController {
     }
 
     @PreAuthorise(accessLevel = 'readOnly', redirectController = 'home', redirectAction = 'index')
-    def downloadShapefile(String id) {
+    def downloadSite(String id) {
+        List allowedFormats = ['shp', 'geojson']
+        String siteIds = params.siteIds ?: ""
+        String format = params.format
+        if (format !in allowedFormats) {
+            render status: 400, text: "Invalid format specified. Must be one of: ${allowedFormats.join(',')}"
+            return
+        }
 
-        def url = grailsApplication.config.getProperty('ecodata.baseUrl') + "project/${id}.shp"
+        def url = grailsApplication.config.getProperty('ecodata.baseUrl') + "project/${id}.${format}?siteIds=${siteIds}"
         def resp = webService.proxyGetRequest(response, url, true, true, 960000)
         if (resp.status != 200) {
             render view: '/error', model: [error: resp.error]
@@ -590,6 +598,20 @@ class ProjectController {
 
         render result as JSON
 
+    }
+
+    @PreAuthorise(accessLevel = 'caseManager')
+    def ajaxUpdateReportDueDate(String id) {
+
+        def reportDetails = request.JSON
+
+        def result = projectService.updateReportDueDate(id, reportDetails)
+
+        if (!result.success) {
+            response.status = HttpStatus.SC_UNPROCESSABLE_ENTITY
+        }
+
+        render result as JSON
     }
 
     @PreAuthorise(accessLevel = 'siteAdmin')
@@ -1001,8 +1023,8 @@ class ProjectController {
     def scoresForReport(String id) {
         List scoreIds = params.getList('scoreIds')
         String reportId = params.get('reportId')
-
-        Map result = projectService.scoresForReport(id, reportId, scoreIds)
+        Boolean includeTargets = params.get('includeTargets')
+        Map result = projectService.scoresForReport(id, reportId, scoreIds, includeTargets)
 
         render result as JSON
     }
@@ -1152,6 +1174,15 @@ class ProjectController {
     }
 
     @PreAuthorise(accessLevel = 'readOnly')
+    def projectOutcomeTargetsForReport(String id, String reportData) {
+        Map reportContents = JSON.parse(reportData)
+        String reportId = reportContents.reportId
+        Map project = projectService.get(id)
+        Map report = project.reports.find {it.reportId == reportId}
+        render projectService.getOutcomeTargetsForProject(project, report, reportContents.activity) as JSON
+    }
+
+    @PreAuthorise(accessLevel = 'readOnly')
     def monitoringProtocolFormCategories() {
         String MONITORING_TAG = 'survey'
         List<Map> forms = activityService.monitoringProtocolForms()
@@ -1195,7 +1226,7 @@ class ProjectController {
     }
 
     @PreAuthorise(accessLevel = 'editor')
-    def getSpeciesRecordsFromActivity (String activityId, String groupBy, String operator) {
+        def getSpeciesRecordsFromActivity (String activityId, String groupBy, String operator) {
         if(!activityId) {
             render status: HttpStatus.SC_BAD_REQUEST, text: [message: 'Activity ID must be supplied'] as JSON
             return

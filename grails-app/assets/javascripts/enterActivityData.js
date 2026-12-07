@@ -211,6 +211,7 @@ var Master = function (activityId, config) {
         };
         // This was an observable but it's causing dirty checks to fail when the context changes state.
         context.lifecycleState = {state:'initialising'};
+        context.reportData = self.modelAsJSON;
         var config = _.defaults(options, defaults);
         var viewModel = new config.constructorFunction(output, config.model.dataModel, context, config);
         context.lifecycleState.state = 'modelCreated';
@@ -450,7 +451,8 @@ function ActivityHeaderViewModel (activity, site, project, metaModel, themes, co
         projectViewUrl:fcConfig.projectViewUrl,
         siteViewUrl:fcConfig.siteViewUrl,
         featureServiceUrl:fcConfig.featureServiceUrl,
-        wmsServerUrl:fcConfig.wmsServerUrl
+        wmsServerUrl:fcConfig.wmsServerUrl,
+        spatialWmsUrl:fcConfig.spatialWmsUrl
     };
     var options = _.extend({}, defaults, config);
 
@@ -562,6 +564,7 @@ function ActivityHeaderViewModel (activity, site, project, metaModel, themes, co
                     zoomLimit:16,
                     featureService: options.featureServiceUrl,
                     wmsServer: options.wmsServerUrl,
+                    spatialWmsUrl: options.spatialWmsUrl,
                     polygonMarkerAreaKm2:-1
                 },
                 mapFeatures
@@ -696,6 +699,11 @@ var ReportNavigationViewModel = function(reportMaster, activityViewModel, option
         }
         if (progress == ActivityProgress.started) {
             scrollToFirstInvalidField(validationContainer);
+        }
+        else {
+            setTimeout(function() {
+                $(validationContainer).validationEngine('hideAll');
+            }, 0); // Some of the data bindings will trigger validations on page load which we don't want for new forms.
         }
     }
 };
