@@ -69,7 +69,6 @@ repositories {
 
 
 def openhtmltopdfversion = '1.0.10'
-def geoToolsVersion = "11.1"
 def metadataExtractorVersion = "2.18.0"
 def imgscalrVersion = "4.2"
 
