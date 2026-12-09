@@ -229,6 +229,7 @@ userDetails.web.url = "${auth.baseUrl}/userdetails/"
 userDetails.api.url = "${auth.baseUrl}/userdetails/userDetails/"
 user.registration.url = "${auth.baseUrl}/userdetails/registration/createAccount"
 monitor.core.baseUrl = "https://dev.core-api.monitor.tern.org.au/api"
+monitor.enableDeterminerRoles = true
 security {
     cas {
         enabled = false
@@ -290,7 +291,9 @@ sites.known_shapes = [
         [id:'cl927',name:'Australian states', previousLayers : [
                 "cl22": 'Australian states - pre 2024'
         ]],
-        [id:'cl959', name:'Local Gov. Areas'],
+        [id:'cl11014', name:'Local Gov. Areas', previousLayers : [
+                "cl959": 'Local Gov. Areas - pre 2025'
+        ]],
         [id:'cl11194', name:'Australian Marine Parks (2024)']
 ]
 

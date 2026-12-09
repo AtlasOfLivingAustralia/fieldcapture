@@ -38,7 +38,7 @@ var SiteViewModel = function (site, feature, options) {
         self.poi.remove(poi);
     };
     self.toJS = function(){
-        var js = ko.mapping.toJS(self, {ignore:self.ignore});
+        var js = ko.mapping.toJS(self, {ignore:self.ignore.concat['alaMap']});
         js.extent = self.extent().toJS();
         delete js.extentGeometryWatcher;
         delete js.isValid;
@@ -314,7 +314,7 @@ var GenericLocation = function (l) {
 };
 
 function SiteViewModelWithMapIntegration (siteData, projectId, options) {
-    const simplificationTolerance = 0.0001; // Tolerance for simplifying geometries for display on the map
+    const simplificationTolerance = 0.001; // Tolerance for simplifying geometries for display on the map
     var self = this,
         alaMap,
         featureLayer,
@@ -329,6 +329,11 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
                 },
                 worksArea: {
                     color: '#0f0',
+                    fillOpacity: 0.2,
+                    weight: 3
+                },
+                invalid: {
+                    color: "#f00",
                     fillOpacity: 0.2,
                     weight: 3
                 }
@@ -398,7 +403,7 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
                 }
             };
         try {
-            featureCollection = turf.simplify(featureCollection, {tolerance: simplificationTolerance, highQuality: false});
+            featureCollection = ALA.MapUtils.simplifyToValidGeoJSON(featureCollection, simplificationTolerance);
         } catch (e) {
             console.error("Error simplifying geometry for display on map", e);
             console.log("Falling back to unsimplified geometry");
@@ -511,10 +516,9 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
                 }
 
                 // clear certain attributes
-                self.extent().geometry().fid("");
-                self.extent().geometry().pid("");
-                self.extent().geometry().layerName("");
-                self.extent().geometry().type("");
+                if (typeof self.extent().geometry().fid === 'function') self.extent().geometry().fid("");
+                if (typeof self.extent().geometry().pid === 'function') self.extent().geometry().pid("");
+                if (typeof self.extent().geometry().layerName === 'function') self.extent().geometry().layerName("");
 
                 updated = true;
             }
@@ -591,7 +595,8 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
  * by the ALA map plugin.
  */
 var AlaMapAdapter = function(map, options) {
-    var self = this;
+    var self = this,
+        simplificationTolerance = 0.001;
 
     var defaults = {
         styleProperty: 'type',
@@ -605,10 +610,15 @@ var AlaMapAdapter = function(map, options) {
                 color: '#0f0',
                 fillOpacity: 0.2,
                 weight: 3
+            },
+            invalid: {
+                color: '#f00',
+                fillOpacity: 0.2,
+                weight: 3
             }
         }
     };
-    var options = _.defaults(options, defaults);
+    options = _.defaults(options, defaults);
     self.alaMap = map;
     self.featureIndex = {};
     self.featureLayer = null;
@@ -665,7 +675,8 @@ var AlaMapAdapter = function(map, options) {
         });
 
         try {
-            map.setGeoJSON(feature, layerOptions);
+            var simplifiedFeature = ALA.MapUtils.simplifyToValidGeoJSON(feature, simplificationTolerance)
+            map.setGeoJSON(simplifiedFeature, layerOptions);
         } catch (e) {
             console.error("[ALA-Map] Error adding feature to map:", e);
         }
@@ -828,23 +839,26 @@ var createMap = function(options) {
     if (options.leafletIconPath) {
         L.Icon.Default.imagePath = options.leafletIconPath;
     }
-    if (options.useGoogleBaseMap) {
-        var googleLayer = L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'roadmap'});
-        var otherLayers = {
-            Roadmap: googleLayer,
-            Hybrid: L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'hybrid'}),
-            Terrain: L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'terrain'})
-        };
 
-        options.baseLayer = googleLayer;
-        options.otherLayers = otherLayers;
-    }
+    var googleLayer = L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'roadmap'});
+    var otherLayers = {
+        Roadmap: googleLayer,
+        Hybrid: L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'hybrid'}),
+        Terrain: L.gridLayer.googleMutant({maxZoom: 21, nativeMaxZoom: 21, type:'terrain'})
+    };
+
+    options.baseLayer = googleLayer;
+    options.otherLayers = otherLayers;
 
     map = new AlaMapAdapter(new ALA.Map(mapContainerId, options), options);
     return map;
 };
 var SitesViewModel =  function(sites, map, mapFeatures, isUserEditor, projectId) {
-
+    const INVALID_STYLE = {
+        color: "#f00",
+        fillOpacity: 0.2,
+        weight: 3
+    };
     var self = this;
     self.selectAll = ko.pureComputed({
         read: function() {
@@ -1035,6 +1049,19 @@ var SitesViewModel =  function(sites, map, mapFeatures, isUserEditor, projectId)
 
         var features = $.map(self.displayedSites(), function (obj, i) {
             var f = obj.feature;
+            var geoJSON = f;
+            if (isOldSite(geoJSON)) {
+                geoJSON = convertOldSiteToFeatureCollection(geoJSON);
+            }
+            else if (isSiteGeometry(geoJSON)) {
+                geoJSON = convertOldSiteToFeatureCollection({
+                    extent: {
+                        source: "drawn",
+                        geometry: geoJSON
+                    }
+                });
+            }
+
             if (f) {
                 f.popup = obj.name;
                 f.id = obj.siteId;
@@ -1664,7 +1691,16 @@ function BulkCreateSiteViewModel (alaMap, config) {
     self.enablePopovers = function(nodes) {
         nodes = nodes || document;
         var popovers = $(nodes).find('[data-bs-toggle="popover"]');
-        [...popovers].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
+        [...popovers].map(popoverTriggerEl => {
+            new bootstrap.Popover(popoverTriggerEl);
+            // destroy popover when the element is removed from the DOM
+            ko.utils.domNodeDisposal.addDisposeCallback(popoverTriggerEl, function() {
+                var popover = bootstrap.Popover.getInstance(popoverTriggerEl);
+                if (popover) {
+                    popover.dispose();
+                }
+            });
+        });
     }
 
     self.isFeatureValid = function() {

@@ -240,7 +240,8 @@
                     },
                     allowKnownShapesControl: false,
                     baseLayer: googleLayer,
-                    zoomToObject: true,
+                    zoomToObject: false,
+                    repairGeometry: true,
                     addAllFeaturesFromFile: true,
                     style: {
                         color: '#0f0',
