@@ -549,7 +549,7 @@ class ActivityController {
         }
         else {
             response.status = 400
-            result = [status: 400, error:'No file attachment found']
+            def result = [status: 400, error:'No file attachment found']
 
             render result as JSON
         }
