@@ -554,7 +554,7 @@ class ActivityControllerSpec extends Specification implements ControllerUnitTest
         controller.ajaxUpload()
 
         then:
-        1 * webService.postMultipart({ it.endsWith('/metadata/extractOutputDataFromExcelOutputTemplate') }, [activityForm:'Flora Survey', type:'RLP - Flora survey', listName:'floraSurveyDetails', formVersion:2], _, 'data') >> [status:HttpStatus.SC_OK, resp:[data:[[species:'Acaena echinata']]]]
+        1 * webService.postMultipart({ it.endsWith('/metadata/extractOutputDataFromExcelOutputTemplate') }, [activityForm:'Flora Survey', type:'RLP - Flora survey', listName:'floraSurveyDetails', formVersion:2], _, 'data') >> [statusCode:HttpStatus.SC_OK, resp:[data:[[species:'Acaena echinata']]]]
         1 * metadataService.annotatedOutputDataModel('Flora Survey', 'RLP - Flora survey', 2) >> getListModel()
         1 * metadataService.findByName('floraSurveyDetails', getListModel()) >> getMapModel()
         1 * speciesService.searchByScientificName(_) >> getScientificModel()
@@ -581,7 +581,7 @@ class ActivityControllerSpec extends Specification implements ControllerUnitTest
         controller.ajaxUpload()
 
         then:
-        1 * webService.postMultipart({ it.endsWith('/metadata/extractOutputDataFromExcelOutputTemplate') }, [activityForm:null, type:'RLP  Flora survey', listName:'floraSurveyDetails', formVersion:null], _, 'data') >> [status:HttpStatus.SC_BAD_REQUEST, error:'Unable to find the requested sheet']
+        1 * webService.postMultipart({ it.endsWith('/metadata/extractOutputDataFromExcelOutputTemplate') }, [activityForm:null, type:'RLP  Flora survey', listName:'floraSurveyDetails', formVersion:null], _, 'data') >> [statusCode:HttpStatus.SC_BAD_REQUEST, error:'Unable to find the requested sheet']
         0 * metadataService.annotatedOutputDataModel('RLP - Flora survey') >> getListModel()
         0 * metadataService.findByName('floraSurveyDetails', getListModel()) >> getMapModel()
         0 * speciesService.searchByScientificName(_) >> getScientificModel()

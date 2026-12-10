@@ -512,8 +512,8 @@ class ActivityController {
                 Integer formVersion = params.getInt('formVersion', null)
 
                 def resp = webService.postMultipart(grailsApplication.config.getProperty('ecodata.service.url') + "/metadata/extractOutputDataFromExcelOutputTemplate", [activityForm: activityForm, type: outputName, listName:listName, formVersion: formVersion], file, 'data')
-                if (resp.status != HttpStatus.SC_OK) {
-                    result = [status:resp.status, error:resp.error ?: 'An error occurred processing the file.']
+                if (resp.statusCode != HttpStatus.SC_OK) {
+                    result = [status:resp.statusCode, error:resp.error ?: 'An error occurred processing the file.']
 
                 }
                 else {
