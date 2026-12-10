@@ -1,8 +1,8 @@
 package au.org.ala.merit
 
-
+import au.org.ala.merit.config.ProgramConfig
+import au.org.ala.ecodata.utils.ResponseCacheHeaderUtils
 import grails.converters.JSON
-import grails.plugin.cache.Cacheable
 import org.apache.http.HttpStatus
 
 class SiteController {
@@ -62,7 +62,7 @@ class SiteController {
             // Filter visible activities to those the user has access to.
             List activities = site.activities?.findAll{activity -> userProjects.find{it.projectId == activity.projectId}}
             if (activities) {
-                siteService.addPhotoPointPhotosForSites([site], activities, selectedProject?[selectedProject]:userProjects)
+                siteService.addPhotoPointPhotosForSites([site], activities, selectedProject ? [selectedProject] : userProjects)
             }
 
             Map tabs = [
@@ -87,8 +87,8 @@ class SiteController {
         if (selectedProject) {
 
             Map project = projectService.get(selectedProject.projectId)
-            Map config = projectConfigurationService.getProjectConfiguration(project)
-            if (config.projectTemplate != ProjectController.RLP_TEMPLATE) {
+            ProgramConfig config = projectConfigurationService.getProjectConfiguration(project)
+            if (config.getProjectTemplate() != ProgramConfig.ProjectTemplate.RLP) {
                 def user = userService.getUser()
                 if (user) {
                     user = user.properties
@@ -632,7 +632,6 @@ class SiteController {
         }
     }
 
-    @Cacheable('regionList')
     def regionList() {
         def knownShapeConfig = settingService.getJson(SettingPageType.LAYERS_FOR_KNOWN_SHAPES)
         if (!knownShapeConfig) {
@@ -643,6 +642,7 @@ class SiteController {
         knownShapeConfig = [regions: knownShapeConfig.collect { layer ->
             [key: layer.id, value: layer.name]
         }]
+        ResponseCacheHeaderUtils.applyCacheHeaders(response, ResponseCacheHeaderUtils.ONE_DAY_IN_SECONDS)
 
         render knownShapeConfig as JSON
     }

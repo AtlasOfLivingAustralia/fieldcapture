@@ -1,8 +1,7 @@
 package au.org.ala.merit
 
-import grails.converters.JSON
+import au.org.ala.merit.config.ProgramConfig
 import grails.testing.web.controllers.ControllerUnitTest
-import net.sf.json.JSONNull
 import spock.lang.Specification
 
 class SiteControllerSpec extends Specification implements ControllerUnitTest<SiteController>{
@@ -25,10 +24,7 @@ class SiteControllerSpec extends Specification implements ControllerUnitTest<Sit
         controller.projectConfigurationService = projectConfigurationService
         controller.webService = webService
         controller.commonService = commonService
-        // From Bootstrap.groovy
-        JSON.createNamedConfig("nullSafe", { cfg ->
-            cfg.registerObjectMarshaller(JSONNull, {return ""})
-        })
+
     }
 
     def "the site controller can return site data as geojson"() {
@@ -196,7 +192,7 @@ class SiteControllerSpec extends Specification implements ControllerUnitTest<Sit
         1 * userService.getUser() >> [userId:"u1"]
         1 * projectService.canUserViewProject("u1", "p1") >> true
         1 * projectService.get("p1") >> project
-        1 * projectConfigurationService.getProjectConfiguration(project) >> [projectTemplate:ProjectController.RLP_TEMPLATE]
+        1 * projectConfigurationService.getProjectConfiguration(project) >> new ProgramConfig([projectTemplate:ProjectController.RLP_TEMPLATE])
 
         and:
         model.site == site
