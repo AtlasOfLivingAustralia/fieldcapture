@@ -383,6 +383,46 @@ class ProjectServiceSpec extends Specification implements ServiceUnitTest<Projec
         1 * reportService.submitReport(reportId, reportDetails.activityIds, project, projectRoles, EmailTemplate.DEFAULT_REPORT_SUBMITTED_EMAIL_TEMPLATE) >> [success:true]
     }
 
+    @Unroll
+    def "the project service adds the current organisation name to report context"() {
+        given:
+        String projectId = 'project1'
+        String reportId = 'r1'
+        Map report = [reportId: reportId, name: 'Report 1']
+        Map project = [
+                projectId: projectId,
+                planStatus: ProjectService.PLAN_APPROVED,
+                associatedOrgs: associatedOrgs
+        ]
+        webService.getJson(_) >> project
+        reportService.getReportsForProject(_) >> [report]
+
+        when:
+        Map result = service.sendReportReminderEmail(
+                [projectId: projectId, reportId: reportId],
+                EmailTemplate.PROJECT_REPORT_DUE_SOON_REMINDER_EMAIL_TEMPLATE)
+
+        then:
+        result.success
+        1 * projectConfigurationService.getProjectConfiguration(project) >> new ProgramConfig([:])
+        1 * webService.getJson({ it.contains("permissions/getMembersForProject/" + projectId) }) >> []
+        1 * emailService.sendEmail(
+                EmailTemplate.PROJECT_REPORT_DUE_SOON_REMINDER_EMAIL_TEMPLATE,
+                { Map context -> context.project.organisationName == expectedOrganisationName },
+                [],
+                RoleService.GRANT_MANAGER_ROLE)
+
+        where:
+        associatedOrgs                                                                                                                              | expectedOrganisationName
+        [[name: 'Open organisation']]                                                                                                                | 'Open organisation'
+        [[name: 'Expired', fromDate: '2000-01-01T00:00:00Z', toDate: '2001-01-01T00:00:00Z'], [name: 'Current', fromDate: '2000-01-01T00:00:00Z', toDate: '2999-01-01T00:00:00Z']] | 'Current'
+        [[name: 'Future', fromDate: '2999-01-01T00:00:00Z', toDate: '2999-12-31T00:00:00Z']]                                                         | ''
+        [[name: 'Expired', fromDate: '2000-01-01T00:00:00Z', toDate: '2001-01-01T00:00:00Z']]                                                       | ''
+        [[name: 'Missing end date', fromDate: '2999-01-01T00:00:00Z', toDate: 'not-a-date']]                                                          | ''
+        [[fromDate: '2000-01-01T00:00:00Z', toDate: '2999-01-01T00:00:00Z']]                                                                          | ''
+        null                                                                                                                                         | ''
+    }
+
     def "the project service will send a report reminder email to the project grant managers"() {
         given:
         String projectId = 'project1'

@@ -622,6 +622,9 @@ class ProjectService  {
         reportDetails.projectId = projectId
 
         Map project = get(projectId, 'all')
+        if (project) {
+            project.organisationName = currentOrganisationName(project) ?: ''
+        }
         Map report = project?.reports?.find{it.reportId == reportDetails.reportId}
         if (!report) {
             return [error:'Invalid reportId supplied']
@@ -630,6 +633,16 @@ class ProjectService  {
         List roles = getMembersForProjectId(project.projectId)
 
         return [project: project, roles: roles, report:report, config: config]
+    }
+
+    /** Returns the first associated org that either doesn't have a toDate or has a fromDate-toDate range that
+     * includes the current date.  If there is no such org, returns null.
+     * This is used to determine the current organisation name for a project for the
+     *  purposes of including in email templates.
+     */
+    private static String currentOrganisationName(Map project) {
+        String now = DateUtils.formatAsISOStringNoMillis(new Date())
+        project?.associatedOrgs?.find{it.name && (!it.toDate || (it.toDate >= now && it.fromDate < now))}?.name
     }
 
     /**
