@@ -248,7 +248,7 @@ class SiteControllerSpec extends Specification implements ControllerUnitTest<Sit
         response.redirectedUrl == null
     }
 
-    def "downloadShapefile returns geojson attachment when geojson response is available"() {
+    def "downloadShapefile returns geojson attachment with site name as file name when geojson response is available"() {
         given:
         String siteId = 's1'
         params.format = 'geojson'
@@ -258,7 +258,7 @@ class SiteControllerSpec extends Specification implements ControllerUnitTest<Sit
         controller.downloadShapefile(siteId)
 
         then:
-        1 * siteService.get(siteId) >> [siteId: siteId, projects: [[projectId: 'p1']]]
+        1 * siteService.get(siteId) >> [siteId: siteId, name: "Site Name", projects: [[projectId: 'p1']]]
         1 * userService.getCurrentUserId() >> 'u1'
         1 * projectService.canUserEditProject('u1', 'p1') >> true
         1 * webService.getJson2('https://ecodata.example/site/s1.geojson') >> [statusCode: 200, resp: [type: 'Feature', properties: [name: 'site']]]
@@ -266,14 +266,15 @@ class SiteControllerSpec extends Specification implements ControllerUnitTest<Sit
 
         and:
         response.contentType == 'application/octet-stream'
-        response.getHeader('Content-Disposition') == 'Attachment;Filename="s1.geojson"'
+        response.getHeader('Content-Disposition') == 'Attachment;Filename="Site Name.geojson"'
         response.text.contains('"type":"Feature"')
     }
 
-    def "downloadShapefile redirects to home when user cannot access site"() {
+    def "downloadShapefile redirects to home when user cannot access site"(String format) {
         given:
         String siteId = 's1'
         controller.grailsApplication.config.ecodata.baseUrl = 'https://ecodata.example/'
+        params.format = format
 
         when:
         controller.downloadShapefile(siteId)
@@ -282,9 +283,13 @@ class SiteControllerSpec extends Specification implements ControllerUnitTest<Sit
         1 * siteService.get(siteId) >> [siteId: siteId, projects: [[projectId: 'p1']]]
         1 * userService.getCurrentUserId() >> 'u1'
         1 * projectService.canUserEditProject('u1', 'p1') >> false
-        1 * webService.proxyGetRequest(response, 'https://ecodata.example/site/s1.shp', true, true, 960000) >> [status: 200]
+        0 * webService.proxyGetRequest(response, 'https://ecodata.example/site/s1.shp', true, true, 960000) >> [status: 200]
+        0 * webService.getJson2(_)
         response.redirectedUrl == '/home/index'
         flash.message == "Access denied: User does not have permission to view site: ${siteId}"
+
+        where:
+        format << ["shp", "geojson"]
     }
 
     def "downloadShapefile renders error view when shapefile proxy request fails"() {

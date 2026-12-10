@@ -1,10 +1,10 @@
 package au.org.ala.merit
 
 import au.org.ala.ecodata.utils.ExcelUtils
-import com.vividsolutions.jts.geom.Geometry
-import com.vividsolutions.jts.geom.GeometryCollection
-import com.vividsolutions.jts.geom.GeometryFactory
-import com.vividsolutions.jts.geom.Point
+import org.locationtech.jts.geom.Geometry
+import org.locationtech.jts.geom.GeometryCollection
+import org.locationtech.jts.geom.GeometryFactory
+import org.locationtech.jts.geom.Point
 import grails.converters.JSON
 import groovy.util.logging.Slf4j
 import org.apache.http.HttpStatus

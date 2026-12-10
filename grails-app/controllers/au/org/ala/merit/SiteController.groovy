@@ -148,8 +148,8 @@ class SiteController {
     }
 
     private boolean isPOIEnabledInProjectProgram (projects) {
-        List programs = projects?.programId?.findAll()?.unique()?.collect { programService.get(it) }
-        programs?.any { it.config?.enablePOI }
+        List programConfigs = projects?.collect { projectConfigurationService.getProjectConfiguration(it) }
+        programConfigs?.any { it?.enablePOI }
     }
 
     private Map editSiteModelData(Map site, Map project) {
@@ -191,6 +191,7 @@ class SiteController {
             if (!isUserMemberOfSiteProjects(site)) {
                 flash.message = "Access denied: User does not have permission to view site: ${id}"
                 redirect(controller: 'home', action: 'index')
+                return
             }
         }
         def url = grailsApplication.config.getProperty('ecodata.baseUrl') + "site/${id}.${format}"
@@ -204,7 +205,7 @@ class SiteController {
                 resp.status = resp.statusCode
                 if (resp.resp) {
                     response.setContentType("application/octet-stream")
-                    response.setHeader('Content-Disposition', "Attachment;Filename=\"${site.siteId}.geojson\"")
+                    response.setHeader('Content-Disposition', "Attachment;Filename=\"${site.name}.geojson\"")
                     response.outputStream << (resp.resp as JSON).toString()
                     response.outputStream.flush()
                     return;

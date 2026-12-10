@@ -35,6 +35,7 @@
     var
     // represents the map and its associated properties and events
         map, prevMarker,
+        simplificationTolerance = 0.001,
 
     //  Urls are injected from config
         config = {};
@@ -89,6 +90,11 @@
                 color: '#0f0',
                 fillOpacity: 0.2,
                 weight: 3
+            },
+            invalid: {
+                color: '#f00',
+                fillOpacity: 0.2,
+                weight: 3
             }
         },
 
@@ -123,6 +129,9 @@
                 };
             this.features = features;
             // handle options
+            if (options.style) {
+                config.style = options.style;
+            }
             if (options.mapContainer) {
                 this.containerId = options.mapContainer;
             }
@@ -170,12 +179,15 @@
             self.featureIndex = {};
             self.allMarkers = [];
         },
-        replaceAllFeatures: function(features) {
+        replaceAllFeatures: function(features, doNotFitBounds) {
+            doNotFitBounds = doNotFitBounds || false;
             this.features.features = features;
             this.locationsLoaded = 0;
-            this.map.clearMarkers();
-            this.map.clearLayers();
-            this.load(features);
+            if (!doNotFitBounds) {
+                this.map.clearMarkers();
+                this.map.clearLayers();
+            }
+            this.load(features, doNotFitBounds);
         },
         mapSite: function(site){
             var self = this;
@@ -196,7 +208,8 @@
                     delete geoJSON.properties.style;
                 }
 
-                var layerGroup = self.map.setGeoJSON(geoJSON, layerOptions);
+                var simplifiedGeoJSON =ALA.MapUtils.simplifyToValidGeoJSON(geoJSON, simplificationTolerance)
+                var layerGroup = self.map.setGeoJSON(simplifiedGeoJSON, layerOptions);
                 layerGroup.eachLayer(function(layer) {
                     self.addFeature(layer, loc);
                     self.allMarkers.push(layer);
@@ -209,7 +222,7 @@
             }
         },
         // loads the features
-        load: function(features) {
+        load: function(features, doNotFitBounds) {
             if(features === undefined || features.length == 0){
                 return;
             }
@@ -217,8 +230,8 @@
             var self = this, convertedFeatures = {type: 'FeatureCollection', features: []};
             $.each(features, function (i,loc) {
                 if(loc != null) {
-                    var geoJSON = loc, layerOptions = {
-                        style: map.getStyleForSite(loc),
+                    var geoJSON = {...loc, properties: {...loc.properties}}, layerOptions = {
+                        style: loc.style || map.getStyleForSite(loc),
                         wmsOptions: {
                             sld_body: map.getSldBodyForSite(loc)
                         }
@@ -236,11 +249,15 @@
                     }
                     else if (loc.properties) {
                         layerOptions = {
-                            style: map.getStyleForSite(loc.properties),
+                            style: loc.properties.style || map.getStyleForSite(loc.properties),
                             wmsOptions: {
                                 sld_body: map.getSldBodyForSite(loc.properties)
                             }
                         }
+                    }
+
+                    if (!geoJSON) {
+                        return;
                     }
 
                     geoJSON.properties = geoJSON.properties || {};
@@ -251,7 +268,8 @@
                 }
             });
 
-            var layerGroup = self.map.setGeoJSON(convertedFeatures);
+            var simplifiedConvertedFeatures = ALA.MapUtils.simplifyToValidGeoJSON(convertedFeatures, simplificationTolerance);
+            var layerGroup = self.map.setGeoJSON(simplifiedConvertedFeatures);
             layerGroup.eachLayer(function(layer) {
                 var geoJSON = layer.toGeoJSON();
                 if (layer.setStyle) {
@@ -267,11 +285,19 @@
                     });
                 }
 
+                if (typeof geoJSON.properties.createPopupContent === 'function' && layer.bindPopup) {
+                    layer.unbindPopup();
+                    layer.once('click', function (e) {
+                        e.originalEvent.stopPropagation();
+                        layer.bindPopup(geoJSON.properties.createPopupContent(), { autoPan: false, keepInView: false}).openPopup(e.latlng);
+                    });
+                }
+
                 self.addFeature(layer, geoJSON.properties.loc);
                 self.allMarkers.push(layer);
             });
 
-            self.map.fitBounds();
+            !doNotFitBounds && self.map.fitBounds();
         },
         addFeature: function (layer, loc) {
             var self = this;
