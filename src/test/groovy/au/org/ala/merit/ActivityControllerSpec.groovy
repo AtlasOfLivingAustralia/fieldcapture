@@ -586,7 +586,7 @@ class ActivityControllerSpec extends Specification implements ControllerUnitTest
         0 * metadataService.findByName('floraSurveyDetails', getListModel()) >> getMapModel()
         0 * speciesService.searchByScientificName(_) >> getScientificModel()
 
-        response.status == HttpStatus.SC_BAD_REQUEST
+        response.json.status == HttpStatus.SC_BAD_REQUEST
     }
 
     def "Activities will not be retrieved from the activities-model when a project has a programId"() {
