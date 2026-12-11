@@ -402,7 +402,9 @@ class ConfigurableMeriPlanSpec extends StubbedCasSpec {
             assert page.meriPlan.priorityPlace.priorityPlace.text() == 'Priority place 1'
             assert page.meriPlan.firstNationsPeopleInvolvement.supportsFirstNationsPeopleInvolvement.text() == 'Yes'
             assert page.meriPlan.firstNationsPeopleInvolvement.firstNationsPeopleInvolvement.text() == 'Leading'
-
+            interact {
+                moveToElement(page.meriPlan.secondaryOutcomes[0])
+            }
             assert page.meriPlan.primaryOutcome.text() == "By 2023, there is restoration of, and reduction in threats to, the ecological character of Ramsar sites, through the implementation of priority actions"
             assert page.meriPlan.primaryPriority.text() == "Ginini Flats Wetland Complex"
             assert page.meriPlan.secondaryOutcomes[0].outcome.text() == "By 2023, the trajectory of species targeted under the Threatened Species Strategy, and other EPBC Act priority species, is stabilised or improved."
