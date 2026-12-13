@@ -15,3 +15,17 @@ input.hidden-validation-holder {
     padding: 0;
     border: none;
 }
+
+/*
+ * The styles below are to fix an issue where the validation prompts in the service outcomes
+ * table in the MERI plan were not positioned correctly when the table columns re-layout.
+ */
+/* Anchor validation prompts to the cell so they move with the field when the table columns re-layout. */
+td:has(> input.hidden-validation-holder) {
+    position: relative;
+}
+/* Use a width independent of the cell so the prompt height (used to position it above the field) doesn't change with the layout. */
+td:has(> input.hidden-validation-holder) > .formError {
+    width: max-content;
+    max-width: 300px;
+}

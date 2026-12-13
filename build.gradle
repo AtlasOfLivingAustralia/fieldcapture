@@ -20,7 +20,7 @@ plugins {
     id 'war'
     id 'jacoco'
     id 'com.williamhill.wiremock' version '0.4.1'
-    id 'com.skillsjars.gradle-plugin' version '0.1.4'
+    id 'com.skillsjars.gradle-plugin' version '0.2.0'
     id 'com.github.node-gradle.node' version '7.1.0'
 }
 version "$meritVersion"
