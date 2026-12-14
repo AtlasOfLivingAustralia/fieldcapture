@@ -9,7 +9,8 @@ const sectionName = "Infrastructure (Construction, Maintenance, Renovation)";
 
 const newOutputs = [
     { formName: "Grants and Others Progress Report", sectionName: sectionName },
-    { formName: "Procurement Output Report", sectionName: sectionName }
+    { formName: "Procurement Output Report", sectionName: sectionName },
+    { formName: "Enhanced Grants Progress Report", sectionName: sectionName}
 ];
 
 addService(serviceName, NumberInt(59), undefined, undefined, newOutputs, adminUserId);
