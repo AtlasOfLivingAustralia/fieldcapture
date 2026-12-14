@@ -38,7 +38,7 @@ var SiteViewModel = function (site, feature, options) {
         self.poi.remove(poi);
     };
     self.toJS = function(){
-        var js = ko.mapping.toJS(self, {ignore:self.ignore.concat['alaMap']});
+        var js = ko.mapping.toJS(self, {ignore:self.ignore.concat('alaMap')});
         js.extent = self.extent().toJS();
         delete js.extentGeometryWatcher;
         delete js.isValid;
@@ -468,6 +468,7 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
         alaMap.registerListener('pm:globalremovalmodetoggled', modeListener);
         alaMap.registerListener('pm:globalcutmodetoggled', modeListener);
         alaMap.registerListener('pm:globalrotatemodetoggled', modeListener);
+        alaMap.registerListener('pm:create', modeListener);
         listenLayerEvents();
     };
 
