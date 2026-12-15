@@ -468,7 +468,8 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
         alaMap.registerListener('pm:globalremovalmodetoggled', modeListener);
         alaMap.registerListener('pm:globalcutmodetoggled', modeListener);
         alaMap.registerListener('pm:globalrotatemodetoggled', modeListener);
-        alaMap.registerListener('pm:create', modeListener);
+        alaMap.registerListener('ala-map:create', modeListener);
+
         listenLayerEvents();
     };
 
