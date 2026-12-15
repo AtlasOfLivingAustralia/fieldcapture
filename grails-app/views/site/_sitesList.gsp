@@ -1,23 +1,14 @@
 <g:set var="wordForSite" value="${wordForSite?:'site'}"/>
 <div id="sitesList">
-    <div data-bind="visible: sites.length == 0">
-        <p>No ${wordForSite}s are currently associated with this project.</p>
-        <g:if test="${editable}">
-            <div class="btn-group btn-group-horizontal ">
-                <button data-bind="click: $root.addSite" type="button" class="btn btn-sm addSite"><i class="fa fa-plus"></i> Add new ${wordForSite}</button>
-            </div>
-        </g:if>
-    </div>
 
-
-    <div class="row"  data-bind="visible: sites.length > 0">
+    <div class="row">
         <div class="col-sm-12 site-actions">
                 <div class="btn-group" role="group">
                     <span>Actions:</span>
                     <a data-bind="click: $root.addSite" id="addSite" class="btn btn-sm" type="button" title="Create a new site for your project"><i class="fa fa-plus"></i> New</a>
                     <a data-bind="click: $root.bulkCreateSites" id="bulkCreateSites" type="button" class="btn btn-sm" title="Create multiple sites"><i class="fa fa-clone" aria-hidden="true"></i> Bulk load</a>
                     <div class="btn-group" role="group" title="Download selected sites in specific formats">
-                        <button type="button" class="btn btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button type="button" class="btn btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bind="enable:sites.length > 0">
                           <i class="fa fa-download"></i> Download
                         </button>
                         <ul class="dropdown-menu">
@@ -28,6 +19,9 @@
                     <button data-bind="click: $root.removeSelectedSites, enable:$root.selectedSiteIds().length > 0"  id="siteDeleted" type="button" class="btn btn-sm" title="Delete selected sites"><i class="fa fa-trash"></i> Delete</button>
                 </div>
         </div>
+    </div>
+    <div data-bind="visible: sites.length == 0">
+        <p>No ${wordForSite}s are currently associated with this project.</p>
     </div>
     <div class="row" data-bind="visible: sites.length > 0">
         <div class="col-sm-5">
