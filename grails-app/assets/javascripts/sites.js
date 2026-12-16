@@ -403,7 +403,10 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
                 }
             };
         try {
-            featureCollection = ALA.MapUtils.simplifyToValidGeoJSON(featureCollection, simplificationTolerance);
+            // Simplify only if GeoJSON is invalid as simplification returns valid GeoJSON, therefore it doesn't display red.
+            if (ALA.MapUtils.validateGeoJSON(featureCollection)) {
+                featureCollection = ALA.MapUtils.simplifyToValidGeoJSON(featureCollection, simplificationTolerance);
+            }
         } catch (e) {
             console.error("Error simplifying geometry for display on map", e);
             console.log("Falling back to unsimplified geometry");
@@ -675,7 +678,11 @@ var AlaMapAdapter = function(map, options) {
         });
 
         try {
-            var simplifiedFeature = ALA.MapUtils.simplifyToValidGeoJSON(feature, simplificationTolerance)
+            // Simplify only if GeoJSON is invalid as simplification returns valid GeoJSON, therefore it doesn't display red.
+            var simplifiedFeature = feature;
+            if (ALA.MapUtils.validateGeoJSON(simplifiedFeature)) {
+                simplifiedFeature = ALA.MapUtils.simplifyToValidGeoJSON(feature, simplificationTolerance)
+            }
             map.setGeoJSON(simplifiedFeature, layerOptions);
         } catch (e) {
             console.error("[ALA-Map] Error adding feature to map:", e);
