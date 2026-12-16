@@ -158,7 +158,7 @@ class AbnLookupService {
                 abnStatus: result.AbnStatus,
                 businessNames: result.BusinessName,
                 state: result.AddressState,
-                postcode: Integer.parseInt(result.AddressPostcode),
+                postcode: result.AddressPostcode,
                 entityType: result.EntityTypeCode,
                 entityTypeName: result.EntityTypeName
         ]

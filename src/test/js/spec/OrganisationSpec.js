@@ -41,7 +41,7 @@ describe("OrganisationViewModel Spec", function () {
             newsAndEvents:'this is the latest news',
             orgType:'Individual/Sole Trader',
             entityType:'IND',
-            postcode:1234,
+            postcode:'1234',
             externalIds:[],
             associatedOrgs:[],
             documents:[], links:[],

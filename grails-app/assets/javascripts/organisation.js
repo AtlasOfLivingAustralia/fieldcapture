@@ -465,7 +465,6 @@ EditOrganisationViewModel = function(props, options) {
 
     self.modelAsJSON = function(includeDocuments) {
         var orgJs = self.toJS(includeDocuments);
-        orgJs.postcode = Number(orgJs.postcode);
         return JSON.stringify(orgJs);
     };
 
