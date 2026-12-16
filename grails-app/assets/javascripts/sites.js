@@ -38,7 +38,7 @@ var SiteViewModel = function (site, feature, options) {
         self.poi.remove(poi);
     };
     self.toJS = function(){
-        var js = ko.mapping.toJS(self, {ignore:self.ignore.concat['alaMap']});
+        var js = ko.mapping.toJS(self, {ignore:self.ignore.concat('alaMap')});
         js.extent = self.extent().toJS();
         delete js.extentGeometryWatcher;
         delete js.isValid;
@@ -314,7 +314,10 @@ var GenericLocation = function (l) {
 };
 
 function SiteViewModelWithMapIntegration (siteData, projectId, options) {
-    const simplificationTolerance = 0.001; // Tolerance for simplifying geometries for display on the map
+    const simplificationTolerance = 0.00001, // Tolerance for simplifying geometries for display on the map
+        maxSimplificationAttempts = 7,
+        simplificationStepSize = 5,
+        maxPoints = 2000;
     var self = this,
         alaMap,
         featureLayer,
@@ -403,9 +406,9 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
                 }
             };
         try {
-            // Simplify only if GeoJSON is invalid as simplification returns valid GeoJSON, therefore it doesn't display red.
+            // Don't attempt to simplify invalid GeoJSON as it can inadvertently fix the GeoJSON and the user won't be aware of the errors.
             if (ALA.MapUtils.validateGeoJSON(featureCollection)) {
-                featureCollection = ALA.MapUtils.simplifyToValidGeoJSON(featureCollection, simplificationTolerance);
+                featureCollection = ALA.MapUtils.simplifyToValidGeoJSON(featureCollection, simplificationTolerance, maxSimplificationAttempts, simplificationStepSize, maxPoints);
             }
         } catch (e) {
             console.error("Error simplifying geometry for display on map", e);
@@ -471,6 +474,7 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
         alaMap.registerListener('pm:globalremovalmodetoggled', modeListener);
         alaMap.registerListener('pm:globalcutmodetoggled', modeListener);
         alaMap.registerListener('pm:globalrotatemodetoggled', modeListener);
+        alaMap.registerListener('ala-map:create', modeListener);
         listenLayerEvents();
     };
 
@@ -599,7 +603,11 @@ function SiteViewModelWithMapIntegration (siteData, projectId, options) {
  */
 var AlaMapAdapter = function(map, options) {
     var self = this,
-        simplificationTolerance = 0.001;
+        simplificationTolerance = 0.00001,
+        maxSimplificationAttempts = 7,
+        simplificationStepSize = 5,
+        maxPoints = 2000;
+
 
     var defaults = {
         styleProperty: 'type',
@@ -681,7 +689,7 @@ var AlaMapAdapter = function(map, options) {
             // Simplify only if GeoJSON is invalid as simplification returns valid GeoJSON, therefore it doesn't display red.
             var simplifiedFeature = feature;
             if (ALA.MapUtils.validateGeoJSON(simplifiedFeature)) {
-                simplifiedFeature = ALA.MapUtils.simplifyToValidGeoJSON(feature, simplificationTolerance)
+                simplifiedFeature = ALA.MapUtils.simplifyToValidGeoJSON(feature, simplificationTolerance, maxSimplificationAttempts, simplificationStepSize, maxPoints);
             }
             map.setGeoJSON(simplifiedFeature, layerOptions);
         } catch (e) {
