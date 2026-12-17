@@ -2,15 +2,10 @@ package au.org.ala.merit
 
 import grails.converters.JSON
 import grails.web.mapping.LinkGenerator
-import org.springframework.context.MessageSource
-
-import javax.xml.bind.DatatypeConverter
-import java.text.SimpleDateFormat
 
 class CommonService {
 
     LinkGenerator grailsLinkGenerator
-    MessageSource messageSource
     WebService webService
 
     def buildUrlParamsFromMap(map) {
@@ -21,13 +16,6 @@ class CommonService {
             params += (i?'&':'') + k + '=' + vL.collect { URLEncoder.encode(String.valueOf(it), "UTF-8") }.join("&${k}=")
         }
         params
-    }
-
-    def simpleDateLocalTime(String dateStr) {
-        if (!dateStr) { return '' }
-        def cal = DatatypeConverter.parseDateTime(dateStr)
-        def date = cal.getTime()
-        new SimpleDateFormat("dd/MM/yy").format(date)
     }
 
     /**
@@ -46,10 +34,6 @@ class CommonService {
             featuresMap.features << feature
         }
         return featuresMap as JSON
-    }
-
-    def i18n(Locale locale) {
-        messageSource.getMergedProperties(locale)?.properties
     }
 
     /**
