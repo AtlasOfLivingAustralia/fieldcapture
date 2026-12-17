@@ -698,7 +698,7 @@ class AdminController {
                 ]
                 Workbook workbook = WorkbookFactory.create(file.inputStream)
 
-                List data = excelImportService.convertColumnMapConfigManyRows(workbook, config)
+                List data = ExcelUtils.convertColumnMapManyRows(workbook, config)
 
                 results = metadataService.updateInvestmentPriorityCategory(params.category, data.collect{it.investmentPriorityId})
 
