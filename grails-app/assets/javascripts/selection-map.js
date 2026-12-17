@@ -84,7 +84,7 @@ map = {
             addGeometryFromLocalFile: true,
             simplifyImportedShapes: true,
             simplifyOptions: {
-                tolerance: 0.001
+                tolerance: 0.00001
             },
             flattenMultiGeometries: true,
             markerOrShapeNotBoth: false,
