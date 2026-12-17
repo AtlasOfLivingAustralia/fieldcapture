@@ -208,7 +208,11 @@
                     delete geoJSON.properties.style;
                 }
 
-                var simplifiedGeoJSON =ALA.MapUtils.simplifyToValidGeoJSON(geoJSON, simplificationTolerance)
+                var simplifiedGeoJSON = geoJSON
+                // Simplify only if GeoJSON is invalid as simplification returns valid GeoJSON, therefore it doesn't display red.
+                if (ALA.MapUtils.validateGeoJSON(geoJSON)) {
+                    simplifiedGeoJSON = ALA.MapUtils.simplifyToValidGeoJSON(geoJSON, simplificationTolerance)
+                }
                 var layerGroup = self.map.setGeoJSON(simplifiedGeoJSON, layerOptions);
                 layerGroup.eachLayer(function(layer) {
                     self.addFeature(layer, loc);
@@ -268,7 +272,11 @@
                 }
             });
 
-            var simplifiedConvertedFeatures = ALA.MapUtils.simplifyToValidGeoJSON(convertedFeatures, simplificationTolerance);
+            var simplifiedConvertedFeatures = convertedFeatures;
+            // Simplify only if GeoJSON is invalid as simplification returns valid GeoJSON, therefore it doesn't display red.
+            if (ALA.MapUtils.validateGeoJSON(convertedFeatures)) {
+                simplifiedConvertedFeatures = ALA.MapUtils.simplifyToValidGeoJSON(convertedFeatures, simplificationTolerance);
+            }
             var layerGroup = self.map.setGeoJSON(simplifiedConvertedFeatures);
             layerGroup.eachLayer(function(layer) {
                 var geoJSON = layer.toGeoJSON();
