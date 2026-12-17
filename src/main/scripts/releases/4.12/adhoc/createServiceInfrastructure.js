@@ -9,7 +9,8 @@ const sectionName = "Infrastructure (Construction, Maintenance, Renovation)";
 
 const newOutputs = [
     { formName: "Grants and Others Progress Report", sectionName: sectionName },
-    { formName: "Procurement Output Report", sectionName: sectionName }
+    { formName: "Procurement Output Report", sectionName: sectionName },
+    { formName: "Enhanced Grants Progress Report", sectionName: sectionName}
 ];
 
 addService(serviceName, NumberInt(59), undefined, undefined, newOutputs, adminUserId);
@@ -17,10 +18,11 @@ addService(serviceName, NumberInt(59), undefined, undefined, newOutputs, adminUs
 // Define the scores
 const completedScoreId = 'b7c0e5f8-29e2-4e44-aff1-327f259d81c6';
 const invoicedScoreId = '238f1520-242c-4ac0-b72e-1d1e00047519';
+const completedScoreByRelatedOutcomesId = '2a09d245-b53d-4e7d-8fb7-9c20b93254e7';
 const scores = [
     {
         scoreId: completedScoreId,
-        label: 'Total number of structures or facilities built/maintained/renovated completed for this reporting period',
+        label: 'Total number of structures or facilities built/maintained/renovated completed',
         status: 'active',
         isOutputTarget: true,
         category: "Reporting",
@@ -47,6 +49,10 @@ const scores = [
             {
                 description: 'Invoiced by',
                 scoreId: invoicedScoreId
+            },
+            {
+                description: 'By outcome',
+                scoreId: completedScoreByRelatedOutcomesId
             }
         ],
         dateCreated: ISODate('2026-08-17T11:00:11.160Z'),
@@ -54,7 +60,7 @@ const scores = [
     },
     {
         scoreId: invoicedScoreId,
-        label: 'Total number of structures or facilities built/maintained/renovated invoiced for this reporting period',
+        label: 'Total number of structures or facilities built/maintained/renovated invoiced',
         status: 'active',
         isOutputTarget: false,
         category: "Reporting",
@@ -79,7 +85,45 @@ const scores = [
         },
         dateCreated: ISODate('2026-08-17T11:00:11.160Z'),
         lastUpdated: ISODate('2026-08-17T11:00:11.160Z')
-    }
+    },
+    {
+        scoreId: completedScoreByRelatedOutcomesId,
+        entityTypes: undefined,
+        tags: [],
+        displayType: '',
+        entity: 'Activity',
+        outputType: sectionName,
+        isOutputTarget: false,
+        category: "Reporting",
+        status: 'active',
+        label: 'Total number of structures or facilities built/maintained/renovated completed by related outcomes',
+        description: '',
+        configuration: {
+            childAggregations: [
+                {
+                    filter: {
+                        property: 'name',
+                        filterValue: sectionName,
+                        type: 'filter'
+                    },
+                    childAggregations: [
+                        {
+                            "groups": {
+                                "type": "discrete",
+                                "property": "data.infrastructureSite.relatedOutcomes"
+                            },
+                            "childAggregations": [
+                                {
+                                    "property": "data.totalNoOfStructures",
+                                    "type": "SUM"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
 ];
 
 // Insert score if it doesn't already exist
