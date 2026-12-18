@@ -268,10 +268,6 @@ class HomeController {
         }
     }
 
-    def getProjectsForIds() {
-        render searchService.getProjectsForIds(params) as JSON
-    }
-
     def myProfile() {
         redirect(controller: 'user')
     }
