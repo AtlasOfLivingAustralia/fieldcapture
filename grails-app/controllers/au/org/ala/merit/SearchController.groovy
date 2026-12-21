@@ -10,15 +10,6 @@ class SearchController {
     UserService userService
 
     /**
-     * Main search page that takes its input from the search bar in the header
-     * @param query
-     * @return resp
-     */
-    def index() {
-        chain(controller: 'home', action:'projectExplorer', params:params)
-    }
-
-    /**
      * Handles queries to support autocomplete for species fields.
      * @param q the typed query.
      * @param limit the maximum number of results to return

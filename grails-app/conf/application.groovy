@@ -249,6 +249,15 @@ security {
         secret = "changeMe"
         scope = "openid profile email roles user_defined ala"
     }
+    core {
+        uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive', '/home/projectExplorer/*']
+        authenticateOnlyIfCookieFilterPattern = ['/', '/*']
+        uriExclusionFilterPattern = [
+                '/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*', // Allow all users to get stylesheets/static images/javascrit
+                '/home/help', '/home/about.*', '/home/contacts.*', // Allow unauthenticated users to access help
+                '/document/download.*', // Allow unauthenticated users to download documents so they can access the help documents.  Access control checks are used to restrict other types of documents.
+                '^/$'] // Allow unauthenticated users to view the homepage
+    }
     jwt {
         enabled = true
         discoveryUrl = "${auth.baseUrl}/cas/oidc/.well-known"

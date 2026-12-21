@@ -233,30 +233,6 @@ class SearchService {
         }
     }
 
-    def getProjectsForIds(params) {
-        addDefaultFacetQuery(params)
-        //params.max = 9999
-        params.remove("action");
-        params.remove("controller");
-        params.maxFacets = 100
-        //params.offset = 0
-        def ids = params.ids
-
-        if (ids) {
-            params.remove("ids");
-            def idList = ids.tokenize(",")
-            params.query = "_id:" + idList.join(" OR _id:")
-            params.facets = "projectStateFacet,nrmFacet,lgaFacet,mvgFacet"
-            def url = grailsApplication.config.getProperty('ecodata.baseUrl') + 'search/elasticPost'
-            webService.doPost(url, params)
-        } else if (params.query) {
-            def url = elasticBaseUrl + commonService.buildUrlParamsFromMap(params)
-            webService.getJson(url)
-        } else {
-            [error: "required param ids not provided"]
-        }
-    }
-
     def dashboardReport(params) {
         cacheService.get("dashboard-"+params, {
             addDefaultFacetQuery(params)
