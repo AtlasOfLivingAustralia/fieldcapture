@@ -24,6 +24,7 @@ class ProjectExplorerDashboardSectionSpec extends StubbedCasSpec {
         at AdminTools // Reset the at check for the next reload with the reindex call.
         reindex()
         logout(browser)
+        loginAsUser('1', browser)
 
         when:
         to ProjectExplorer
@@ -40,6 +41,9 @@ class ProjectExplorerDashboardSectionSpec extends StubbedCasSpec {
     }
 
     def "Reef 2050 Final Plan Action Report for July 2020 to June 2021 "() {
+        setup:
+        loginAsUser('1', browser)
+
         when:
         to ProjectExplorer
         displayDashboardSection()

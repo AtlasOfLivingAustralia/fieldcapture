@@ -293,6 +293,12 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
         idToken
     }
 
+    @Override
+    def logout(Browser browser) {
+        reset() // Remove any stubs setup for the previous user
+        super.logout(browser)
+    }
+
     /**
      * Sets up stubs with wiremock to authenticate the system. Used to authenticate calls from feildcapture to ecodata.
      * @return an idToken for the system.

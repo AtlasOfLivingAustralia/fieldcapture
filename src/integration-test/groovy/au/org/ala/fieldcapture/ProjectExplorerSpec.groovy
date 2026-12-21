@@ -34,6 +34,10 @@ class ProjectExplorerSpec extends StubbedCasSpec {
 
         and: "Logout so the rest of the test is run as an unauthenticated user"
         logout(browser)
+        loginAsUser('1', browser)
+
+        then: "The project explorer is displayed"
+
         to ProjectExplorer
         waitForIndexing()
 
