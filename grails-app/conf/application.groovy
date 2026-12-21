@@ -233,14 +233,6 @@ monitor.enableDeterminerRoles = true
 security {
     cas {
         enabled = false
-        appServerName = 'http://localhost:8087' // or similar, up to the request path part
-        casServerUrlPrefix = "${auth.baseUrl}/cas"
-        loginUrl = "${auth.baseUrl}/cas/login"
-        logoutUrl = "${auth.baseUrl}/cas/logout"
-        casServerName = "${auth.baseUrl}"
-        uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive']
-        authenticateOnlyIfCookieFilterPattern = ['/', '/*']
-        uriExclusionFilterPattern = ['/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*', '/project/viewReportCallback.*', '/program/viewReportCallback.*', '/rlp/viewReportCallback.*', '/managementUnit/viewReportCallback.*']
     }
     oidc {
         enabled = true
@@ -253,10 +245,7 @@ security {
         uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive', '/home/projectExplorer/*']
         authenticateOnlyIfCookieFilterPattern = ['/', '/*']
         uriExclusionFilterPattern = [
-                '/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*', // Allow all users to get stylesheets/static images/javascrit
-                '/home/help', '/home/about.*', '/home/contacts.*', // Allow unauthenticated users to access help
-                '/document/download.*', // Allow unauthenticated users to download documents so they can access the help documents.  Access control checks are used to restrict other types of documents.
-                '^/$'] // Allow unauthenticated users to view the homepage
+                '/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*'] // Allow all users to get stylesheets/static images/javascript
     }
     jwt {
         enabled = true
