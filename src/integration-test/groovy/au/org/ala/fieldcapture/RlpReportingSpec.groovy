@@ -444,7 +444,12 @@ class RlpReportingSpec extends StubbedCasSpec {
 
         when: "Click the re-login link and log back in"
         Thread.sleep(1000) // wait for the timeoutModal animation to complete.
-        timeoutModal.loginLink.click()
+        //timeoutModal.loginLink.click()
+        withNewWindow( {timeoutModal.loginLink.click()}) {
+            loginAsUser('10', browser)
+        }
+
+        then: "The page will be reloaded, and dialog is displayed to say there are unsaved edits"
 
         then: "The page will be reloaded, and dialog is displayed to say there are unsaved edits"
         waitFor 20, { unsavedEdits.displayed }

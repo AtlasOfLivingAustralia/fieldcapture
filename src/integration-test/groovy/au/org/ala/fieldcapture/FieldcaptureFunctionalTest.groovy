@@ -129,4 +129,13 @@ class FieldcaptureFunctionalTest extends GebReportingSpec {
         dateField << Keys.chord(Keys.ENTER) // Dismisses the popup calendar
     }
 
+    void hideAjaxSpinner() {
+        if ($('#spinner').displayed) {
+            js.exec("\$('#spinner').css('display', 'none');")
+            waitFor 30, 0.1, {
+                !$('#spinner').displayed
+            }
+        }
+    }
+
 }

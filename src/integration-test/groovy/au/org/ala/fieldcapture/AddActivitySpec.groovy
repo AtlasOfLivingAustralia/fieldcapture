@@ -93,10 +93,13 @@ class AddActivitySpec extends StubbedCasSpec {
         Thread.sleep(1500) // Wait  for the  modal animation to finish.
 
         when: "Click the re-login link and log back in"
+        // Because our stubs attempt an auto-relogin and we haven't got
+        // the stubs to log them back in, we fake what clicking the link on the
+        // timeout modal would do, which is to reload the page via the login page.
+        setupOidcStubsForUser('1')
         timeoutModal.loginLink.click()
-        // Our stubs are automatically logging us in here.
 
-        then:
+        then: "The page will be reloaded, and dialog is displayed to say there are unsaved edits"
         waitFor 20, {
             hasBeenReloaded()
         }

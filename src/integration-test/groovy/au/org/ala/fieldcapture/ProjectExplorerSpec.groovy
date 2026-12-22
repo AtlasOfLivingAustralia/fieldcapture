@@ -36,8 +36,6 @@ class ProjectExplorerSpec extends StubbedCasSpec {
         logout(browser)
         loginAsUser('1', browser)
 
-        then: "The project explorer is displayed"
-
         to ProjectExplorer
         waitForIndexing()
 

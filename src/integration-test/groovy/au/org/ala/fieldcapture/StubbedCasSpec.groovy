@@ -204,8 +204,13 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
 
     private String loggedInUser = null
 
+    def setupOidcStubsForUser(String userId) {
+        Map userDetails = [userId:userId, email: "user${userId}@nowhere.com", firstName:"MERIT", lastName:"User ${userId}"]
+        setupOidcAuthForUser(userDetails)
+    }
+
     def login(Map userDetails, Browser browser) {
-        if (loggedInUser != userDetails.userId) {
+        if (loggedInUser && loggedInUser != userDetails.userId) {
             logout(browser)
         }
         oidcLogin(userDetails, browser)
@@ -295,6 +300,7 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
 
     @Override
     def logout(Browser browser) {
+        loggedInUser = null
         reset() // Remove any stubs setup for the previous user
         setupTokenForSystem() // Setup the system token again so that MERIT can still talk to ecodata
         super.logout(browser)
