@@ -202,7 +202,11 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
         setupOidcAuthForUser(userDetails)
     }
 
-    private String loggedInUser = null
+    /**
+     * This field needs to be static as the wiremock server and stubs are as well, so
+     * to keep this state in sync with how wiremock is configured, we need to keep track of the logged in user across
+     * all instances of this class */
+    private static String loggedInUser = null
 
     def setupOidcStubsForUser(String userId) {
         Map userDetails = [userId:userId, email: "user${userId}@nowhere.com", firstName:"MERIT", lastName:"User ${userId}"]
