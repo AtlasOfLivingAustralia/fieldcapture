@@ -296,6 +296,7 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
     @Override
     def logout(Browser browser) {
         reset() // Remove any stubs setup for the previous user
+        setupTokenForSystem() // Setup the system token again so that MERIT can still talk to ecodata
         super.logout(browser)
     }
 
