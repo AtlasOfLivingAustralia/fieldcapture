@@ -444,10 +444,8 @@ class RlpReportingSpec extends StubbedCasSpec {
 
         when: "Click the re-login link and log back in"
         Thread.sleep(1000) // wait for the timeoutModal animation to complete.
-        //timeoutModal.loginLink.click()
-        withNewWindow( {timeoutModal.loginLink.click()}) {
-            loginAsUser('10', browser)
-        }
+        setupOidcStubsForUser('1') // Quietly restore the stubs for the user as the login is automatic in the functional tests.
+        timeoutModal.loginLink.click()
 
         then: "The page will be reloaded, and dialog is displayed to say there are unsaved edits"
 
