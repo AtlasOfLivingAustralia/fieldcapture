@@ -154,7 +154,8 @@ class MeriPlanSpec extends StubbedCasSpec {
         waitFor {timeoutModal.displayed}
 
         when: "Click the re-login link and log back in"
-        timeoutModal.loginLink.click()   // The stubs will auto log us in and the window will immediately close.
+        setupOidcStubsForUser('1') // Quietly restore the stubs for the user as the login is automatic in the functional tests.
+        timeoutModal.loginLink.click()
         okBootbox() // close the popup that asks us to login again.
 
         meriPlan = openMeriPlanEditTab()

@@ -25,9 +25,10 @@ class SearchSpec extends StubbedCasSpec {
 
         when: "Reindex to ensure the project explorer will have predictable data"
         reindex()
-        waitFor {
-            logout(browser)
-        }
+        logout(browser)
+        loginAsUser('1', browser)
+
+        then: "The project explorer is displayed"
 
         boolean empty = true
         while (empty) {
@@ -35,6 +36,7 @@ class SearchSpec extends StubbedCasSpec {
             empty = emptyIndex()
         }
 
+        when:
         inputText = '"Project 5"' // searching a specific project
 
         then:

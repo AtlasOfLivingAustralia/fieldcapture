@@ -4,7 +4,7 @@ import au.org.ala.merit.hub.HubSettings
 import grails.converters.JSON
 import grails.core.GrailsApplication
 import org.apache.commons.lang3.StringUtils
-
+import org.apache.http.HttpStatus
 import jakarta.servlet.http.Cookie
 import java.text.SimpleDateFormat
 
@@ -90,14 +90,13 @@ class HomeController {
     }
 
     def projectExplorer() {
-
-        def model = projectExplorerModel()
-
-        render view:'index', model:model
-    }
-
-    def ajaxProjectExplorer() {
-        render template: 'projectFinder', model:projectExplorerModel(), layout: 'ajax'
+        if (userService.getUser()) {
+            def model = projectExplorerModel()
+            render view:'index', model:model
+        }
+        else {
+            redirect(uri:'/')
+        }
     }
 
     private Map projectExplorerModel() {
@@ -189,10 +188,6 @@ class HomeController {
         def blog = blogService.getSiteBlog()
 
         def model = [statistics:statistics.statistics, helpLinks:copyOfLinks, images:images, blog:blog, expiryDate: expiryDateDisplay]
-        if (params.fq) {
-            model.putAll(projectExplorerModel())
-            model.showProjectExplorer = true
-        }
         render view:'public', model:model
     }
 
@@ -244,11 +239,12 @@ class HomeController {
         selectedGeographicFacets
     }
 
-    def tabbed() {
-        [geoPoints: searchService.allGeoPoints(params)]
-    }
-
     def geoService() {
+        // Require users to have logged in to see the project explorer
+        if (!userService.getUser()) {
+            response.status = HttpStatus.SC_UNAUTHORIZED
+            return
+        }
         params.max = params.max?:9999
         if(params.geo){
             params.facets = StringUtils.join(SettingService.getHubConfig().availableFacets, ',')
@@ -266,10 +262,6 @@ class HomeController {
             Map resp = searchService.allProjects(params)
             render resp as JSON
         }
-    }
-
-    def getProjectsForIds() {
-        render searchService.getProjectsForIds(params) as JSON
     }
 
     def myProfile() {

@@ -20,6 +20,7 @@ class ProjectPermissionSpec extends StubbedCasSpec {
 
         when:
         to RlpProjectPage, projectId
+        hideAjaxSpinner()
         openAdminTab()
         adminContent.openProjectAccess()
 
@@ -27,6 +28,7 @@ class ProjectPermissionSpec extends StubbedCasSpec {
         adminContent.projectAccess.permissions.size() == 3
 
         when: "We add user2 as an admin to the project"
+        hideAjaxSpinner()
         adminContent.projectAccess.addPermission("user2@user.com", "admin")
 
         then: "User 2 appears in the permissions table with the Admin role"

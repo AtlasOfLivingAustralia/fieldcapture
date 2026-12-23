@@ -50,7 +50,7 @@
 
         markBy =  (markBy === undefined) || markBy == "-1" ? "" : "&markBy="+markBy;
 
-        var url = "${createLink(controller:'nocas', action:'geoService')}?max=30000&geo=true"+markBy;
+        var url = "${createLink(controller:'home', action:'geoService')}?max=30000&geo=true"+markBy;
 
         if (facetList && facetList.length > 0) {
             url += "&fq=" + facetList.join("&fq=");

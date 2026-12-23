@@ -4,6 +4,7 @@ import au.org.ala.merit.hub.HubSettings
 import org.joda.time.DateTime
 import spock.lang.Specification
 import grails.testing.web.controllers.ControllerUnitTest
+import org.apache.http.HttpStatus
 
 import jakarta.servlet.http.Cookie
 
@@ -26,6 +27,8 @@ class HomeControllerSpec extends Specification implements ControllerUnitTest<Hom
         controller.metadataService = metadataService
         controller.activityService = activityService
         controller.documentService = documentService
+
+        userService.getUser() >> [userId:'1', userName:'testuser']
     }
 
     def "The geoservice method delegates to SearchService.allProjects if the geo param is absent"() {
@@ -157,6 +160,27 @@ class HomeControllerSpec extends Specification implements ControllerUnitTest<Hom
         and:
         Map response = response.json
         response == searchResponse
+    }
+
+    def "The geoservice method rejects an unauthenticated user"() {
+        when:
+        controller.geoService()
+
+        then:
+        1 * userService.getUser() >> null
+        0 * searchService._
+        response.status == HttpStatus.SC_UNAUTHORIZED
+    }
+
+    def "The project explorer redirects an unauthenticated user to the public home page"() {
+        when:
+        controller.projectExplorer()
+
+        then:
+        1 * userService.getUser() >> null
+        0 * searchService._
+        0 * settingService._
+        response.redirectUrl == '/'
     }
 
     def "The login method can add an ALA cookie if required"() {

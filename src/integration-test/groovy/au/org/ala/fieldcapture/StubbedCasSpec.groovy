@@ -202,10 +202,19 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
         setupOidcAuthForUser(userDetails)
     }
 
-    private String loggedInUser = null
+    /**
+     * This field needs to be static as the wiremock server and stubs are as well, so
+     * to keep this state in sync with how wiremock is configured, we need to keep track of the logged in user across
+     * all instances of this class */
+    private static String loggedInUser = null
+
+    def setupOidcStubsForUser(String userId) {
+        Map userDetails = [userId:userId, email: "user${userId}@nowhere.com", firstName:"MERIT", lastName:"User ${userId}"]
+        setupOidcAuthForUser(userDetails)
+    }
 
     def login(Map userDetails, Browser browser) {
-        if (loggedInUser != userDetails.userId) {
+        if (loggedInUser && loggedInUser != userDetails.userId) {
             logout(browser)
         }
         oidcLogin(userDetails, browser)
@@ -291,6 +300,14 @@ class StubbedCasSpec extends FieldcaptureFunctionalTest {
                         .withBody((profile as JSON).toString())
                 ))
         idToken
+    }
+
+    @Override
+    def logout(Browser browser) {
+        loggedInUser = null
+        resetToDefault() // Remove any stubs setup for the previous user
+        setupTokenForSystem() // Setup the system token again so that MERIT can still talk to ecodata
+        super.logout(browser)
     }
 
     /**
