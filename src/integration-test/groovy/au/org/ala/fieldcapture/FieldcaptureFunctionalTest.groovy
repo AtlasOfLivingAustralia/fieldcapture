@@ -49,31 +49,7 @@ class FieldcaptureFunctionalTest extends GebReportingSpec {
             }
         }
 
-        checkConfig()
     }
-
-    def checkConfig() {
-
-        if (!testConfig.projectEditorUsername) {
-            log.warn("Missing test configuration: projectEditorUsername")
-        }
-        if (!testConfig.projectEditorPassword) {
-            log.warn("Missing test configuration: projectEditorPassword")
-        }
-        if (!testConfig.projectAdminUsername) {
-            log.warn("Missing test configuration: projectAdminUsername")
-        }
-        if (!testConfig.projectAdminPassword) {
-            log.warn("Missing test configuration: projectAdminPassword")
-        }
-        if (!testConfig.alaAdminUsername) {
-            log.warn("Missing test configuration: alaAdminUsername")
-        }
-        if (!testConfig.alaAdminPassword) {
-            log.warn("Missing test configuration: alaAdminPassword")
-        }
-    }
-
 
     /**
      * This method will drop the ecodata-test database, then load the data stored in the
