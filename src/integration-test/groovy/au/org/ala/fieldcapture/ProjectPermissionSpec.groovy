@@ -20,6 +20,7 @@ class ProjectPermissionSpec extends StubbedCasSpec {
 
         when:
         to RlpProjectPage, projectId
+        hideAjaxSpinner()
         openAdminTab()
         adminContent.openProjectAccess()
 
