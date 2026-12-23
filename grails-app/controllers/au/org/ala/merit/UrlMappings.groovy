@@ -50,14 +50,6 @@ class UrlMappings {
         "/"(controller: 'home', action: 'index') {
 
         }
-        "/$hub/nocas/geoService"(controller: 'home', action: 'geoService') {
-            constraints {
-                hub validator: {val, obj -> UrlMappings.isHubValid(val)}
-            }
-        }
-        "/nocas/geoService"(controller: 'home', action: 'geoService') {
-
-        }
         "/$hub/myProjects"(controller: 'home', action: 'myProfile') {
             constraints {
                 hub validator: {val, obj -> UrlMappings.isHubValid(val)}
@@ -82,11 +74,6 @@ class UrlMappings {
         "/activity/ajaxUnlock/$userId/$id" {
             controller = 'activity'
             action = 'ajaxUnlock'
-        }
-
-        "/explore/$section/$subsection?" {
-            controller = 'home'
-            action = 'projectExplorer'
         }
 
         "/rlp/$action/$id?" {

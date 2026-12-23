@@ -17,6 +17,7 @@ class ProjectExplorerMapTabSpec extends StubbedCasSpec {
         to AdminTools
         reindex()
         logout(browser)
+        loginAsUser('1', browser)
 
         when:
         to ProjectExplorer

@@ -80,11 +80,13 @@ class MeriPlanChangesReportCommand implements Validateable{
             project?.referenceDocument = content?.referenceDocument
             project?.dateApproved = content?.dateApproved
 
+            final int MAX_INVESTMENT_PRIORITIES = 10000
             [project:content?.project,
                      config:config,
                      headerTemplate:'/project/configurableMeriPlanHeader',
                      meriPlanChangesTemplate:'/project/configurableMeriPlanChangesView',
                      changed:changed,
+                     investmentPriorities:metadataService.findInvestmentPriorities(max:MAX_INVESTMENT_PRIORITIES),
                      user:[isAdmin:true]]
 
         }

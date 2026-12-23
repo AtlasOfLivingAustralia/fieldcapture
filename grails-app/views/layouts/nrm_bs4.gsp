@@ -127,6 +127,7 @@
                 <button class="navbar-toggler btn btn-navbar btn-inverse" type="button" data-bs-toggle="collapse" data-bs-target="#nav-items" aria-controls="nav-items" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="text-light fa fa-navicon"></span>
                 </button>
+                <g:if test="${fc.currentUserDisplayName()}">
                 <div class="collapse navbar-collapse" id="nav-items">
                     <ul class="nav navbar-nav me-auto">
                         <fc:navbar active="${pageProperty(name: 'page.topLevelNav')}"
@@ -139,7 +140,7 @@
                         <g:pageProperty name="page.buttonBar"/>
                         %{--                        </span>--}%
                     </form>
-                    <g:form controller="search" method="GET" class="search merit">
+                    <g:form controller="home" action="projectExplorer" method="GET" class="search merit">
 
                         <input aria-label="Search MERIT" type="text" name="query" id="keywords" placeholder="Search MERIT"
                                value="${params.query ? params.query.encodeAsHTML() : ''}">
@@ -147,6 +148,16 @@
 
                     </g:form>
                 </div>
+                </g:if>
+                <g:else>
+                    <div class="collapse navbar-collapse" id="nav-items">
+                    <ul class="nav navbar-nav me-auto">
+                    <fc:navbar active="${pageProperty(name: 'page.topLevelNav')}"
+                               items="${['home', 'about', 'contacts']}"/>
+                    <fc:helpMenu/>
+                    </ul>
+                    </div>
+                </g:else>
             </nav><!-- /.navbar-inner -->
         </div>
     </div>

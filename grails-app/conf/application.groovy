@@ -233,14 +233,6 @@ monitor.enableDeterminerRoles = true
 security {
     cas {
         enabled = false
-        appServerName = 'http://localhost:8087' // or similar, up to the request path part
-        casServerUrlPrefix = "${auth.baseUrl}/cas"
-        loginUrl = "${auth.baseUrl}/cas/login"
-        logoutUrl = "${auth.baseUrl}/cas/logout"
-        casServerName = "${auth.baseUrl}"
-        uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive']
-        authenticateOnlyIfCookieFilterPattern = ['/', '/*']
-        uriExclusionFilterPattern = ['/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*', '/project/viewReportCallback.*', '/program/viewReportCallback.*', '/rlp/viewReportCallback.*', '/managementUnit/viewReportCallback.*']
     }
     oidc {
         enabled = true
@@ -248,6 +240,12 @@ security {
         clientId = "changeMe"
         secret = "changeMe"
         scope = "openid profile email roles user_defined ala"
+    }
+    core {
+        uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive', '/home/projectExplorer/*', '/home/geoService/*']
+        authenticateOnlyIfCookieFilterPattern = ['/', '/*']
+        uriExclusionFilterPattern = [
+                '/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*'] // Allow all users to get stylesheets/static images/javascript
     }
     jwt {
         enabled = true

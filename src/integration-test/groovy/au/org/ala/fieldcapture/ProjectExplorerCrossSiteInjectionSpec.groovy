@@ -15,12 +15,13 @@ class ProjectExplorerCrossSiteInjectionSpec  extends StubbedCasSpec{
         to AdminTools
         reindex()
         logout(browser)
+        loginAsUser('1', browser)
 
         when:
         to ProjectExplorer
         waitForIndexing()
 
-        then: "The downloads accordion is not visible to unauthenticated users"
+        then: "The downloads accordion is not visible to users without elevated privileges"
         downloadsToggle.empty == true
 
         when: "expand the projects section"

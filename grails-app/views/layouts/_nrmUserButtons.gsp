@@ -1,4 +1,3 @@
-<g:if test="${fc.currentUserDisplayName()}">
 
         <div class="btn-group nav-item">
             <button class=" btn btn-info btn-sm btnProfile" title="My Projects">
@@ -18,4 +17,3 @@
             <button class="btn btn-warning btn-small btn-sm btnAdministration"><i class="icon-cog icon-white"></i><span class="">&nbsp;Administration</span></button>
         </div>
     </g:if>
-</g:if>

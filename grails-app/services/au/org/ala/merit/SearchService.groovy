@@ -156,10 +156,22 @@ class SearchService {
         }
     }
 
+    def customFacetSearch(String facetName, Integer facetLimit, String query) {
+        Map queryParams = [query: query, facets: facetName, flimit: facetLimit ?:FACET_LIMIT, fsort: "term", omitSource:true]
+        configureProjectQuery(queryParams, true)
+        def url = grailsApplication.config.getProperty('ecodata.baseUrl') + 'search/elasticHome' + commonService.buildUrlParamsFromMap(queryParams)
+        Map result = webService.getJson(url)
+        result?.facets[facetName] ?: [:]
+    }
+
     private void configureProjectQuery(params, boolean useDefaultFacetQuery = true) {
-        params.flimit = FACET_LIMIT
-        params.fsort = "term"
-        //params.offset = 0
+        if (!params.flimit) {
+            params.flimit = FACET_LIMIT
+        }
+        if (!params.fsort) {
+            params.fsort = "term"
+        }
+
         params.query = params.query ?: "docType:project"
         handleDateFilters(params)
         if (useDefaultFacetQuery) {
@@ -218,30 +230,6 @@ class SearchService {
                 fq += "plannedEndDate:[${params.fromDate} TO ${params.toDate}]"
             }
             params.fq = fq
-        }
-    }
-
-    def getProjectsForIds(params) {
-        addDefaultFacetQuery(params)
-        //params.max = 9999
-        params.remove("action");
-        params.remove("controller");
-        params.maxFacets = 100
-        //params.offset = 0
-        def ids = params.ids
-
-        if (ids) {
-            params.remove("ids");
-            def idList = ids.tokenize(",")
-            params.query = "_id:" + idList.join(" OR _id:")
-            params.facets = "projectStateFacet,nrmFacet,lgaFacet,mvgFacet"
-            def url = grailsApplication.config.getProperty('ecodata.baseUrl') + 'search/elasticPost'
-            webService.doPost(url, params)
-        } else if (params.query) {
-            def url = elasticBaseUrl + commonService.buildUrlParamsFromMap(params)
-            webService.getJson(url)
-        } else {
-            [error: "required param ids not provided"]
         }
     }
 

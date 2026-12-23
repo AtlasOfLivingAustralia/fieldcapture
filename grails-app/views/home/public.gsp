@@ -7,7 +7,6 @@
     <title>Home | MERIT</title>
     <script>
         var fcConfig = {
-            projectExplorerAjaxUrl:'${g.createLink(action:'ajaxProjectExplorer')}',
             spinnerIcon:'${asset.image(src:"spinner.gif")}',
             spatialBaseUrl: "${grailsApplication.config.getProperty('spatial.baseUrl')}",
             spatialWmsCacheUrl: "${grailsApplication.config.getProperty('spatial.wms.cache.url')}",
