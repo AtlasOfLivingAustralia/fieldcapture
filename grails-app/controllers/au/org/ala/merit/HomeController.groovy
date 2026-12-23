@@ -92,10 +92,10 @@ class HomeController {
     def projectExplorer() {
         if (userService.getUser()) {
             def model = projectExplorerModel()
-            render view:'projectExplorer', model:model
+            render view:'index', model:model
         }
         else {
-            redirect(controller: 'home', action: 'publicHome')
+            redirect(uri:'/')
         }
     }
 
@@ -188,10 +188,6 @@ class HomeController {
         def blog = blogService.getSiteBlog()
 
         def model = [statistics:statistics.statistics, helpLinks:copyOfLinks, images:images, blog:blog, expiryDate: expiryDateDisplay]
-        if (params.fq) {
-            model.putAll(projectExplorerModel())
-            model.showProjectExplorer = true
-        }
         render view:'public', model:model
     }
 
@@ -246,7 +242,7 @@ class HomeController {
     def geoService() {
         // Require users to have logged in to see the project explorer
         if (!userService.getUser()) {
-            redirect(controller: 'home', action: 'publicHome')
+            response.status = HttpStatus.SC_UNAUTHORIZED
             return
         }
         params.max = params.max?:9999
