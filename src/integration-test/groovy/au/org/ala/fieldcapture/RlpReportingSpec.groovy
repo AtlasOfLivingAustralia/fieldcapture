@@ -444,7 +444,7 @@ class RlpReportingSpec extends StubbedCasSpec {
 
         when: "Click the re-login link and log back in"
         Thread.sleep(1000) // wait for the timeoutModal animation to complete.
-        setupOidcStubsForUser('1') // Quietly restore the stubs for the user as the login is automatic in the functional tests.
+        setupOidcStubsForUser('10') // Quietly restore the stubs for the user as the login is automatic in the functional tests.
         timeoutModal.loginLink.click()
 
         then: "The page will be reloaded, and dialog is displayed to say there are unsaved edits"
@@ -474,6 +474,7 @@ class RlpReportingSpec extends StubbedCasSpec {
     def "Grant manager can update the project start/end dates and can generate the project reports when there's no data in any report"() {
 
         setup:
+        logout(browser)
         loginAsGrantManager(browser)
 
         when:
