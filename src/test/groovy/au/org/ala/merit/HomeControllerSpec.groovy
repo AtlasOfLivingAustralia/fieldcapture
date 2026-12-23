@@ -26,6 +26,8 @@ class HomeControllerSpec extends Specification implements ControllerUnitTest<Hom
         controller.metadataService = metadataService
         controller.activityService = activityService
         controller.documentService = documentService
+
+        userService.getUser() >> [userId:'1', userName:'testuser']
     }
 
     def "The geoservice method delegates to SearchService.allProjects if the geo param is absent"() {

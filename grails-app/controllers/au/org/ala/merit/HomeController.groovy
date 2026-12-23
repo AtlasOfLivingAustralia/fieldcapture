@@ -90,14 +90,13 @@ class HomeController {
     }
 
     def projectExplorer() {
-
-        def model = projectExplorerModel()
-
-        render view:'index', model:model
-    }
-
-    def ajaxProjectExplorer() {
-        render template: 'projectFinder', model:projectExplorerModel(), layout: 'ajax'
+        if (userService.getUser()) {
+            def model = projectExplorerModel()
+            render view:'projectExplorer', model:model
+        }
+        else {
+            redirect(controller: 'home', action: 'publicHome')
+        }
     }
 
     private Map projectExplorerModel() {
@@ -244,11 +243,12 @@ class HomeController {
         selectedGeographicFacets
     }
 
-    def tabbed() {
-        [geoPoints: searchService.allGeoPoints(params)]
-    }
-
     def geoService() {
+        // Require users to have logged in to see the project explorer
+        if (!userService.getUser()) {
+            redirect(controller: 'home', action: 'publicHome')
+            return
+        }
         params.max = params.max?:9999
         if(params.geo){
             params.facets = StringUtils.join(SettingService.getHubConfig().availableFacets, ',')

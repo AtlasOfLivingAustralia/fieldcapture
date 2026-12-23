@@ -459,7 +459,7 @@
     * @param facetFilters (an array)
     */
     function updateProjectTable(facetFilters) {
-        var url = "${createLink(controller:'nocas', action:'geoService')}";
+        var url = "${createLink(controller:'home', action:'geoService')}";
         var sort = $('#projectTable').data("sort");
         var order = $('#projectTable').data("order");
         var offset = $('#projectTable').data("offset");

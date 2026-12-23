@@ -242,7 +242,7 @@ security {
         scope = "openid profile email roles user_defined ala"
     }
     core {
-        uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive', '/home/projectExplorer/*']
+        uriFilterPattern = ['/home/login', '/ajax/keepSessionAlive', '/home/projectExplorer/*', '/home/geoService/*']
         authenticateOnlyIfCookieFilterPattern = ['/', '/*']
         uriExclusionFilterPattern = [
                 '/assets/.*','/images/.*','/css/.*','/js/.*','/less/.*'] // Allow all users to get stylesheets/static images/javascript
